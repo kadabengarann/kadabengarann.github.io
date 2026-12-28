@@ -2,6 +2,7 @@ import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import ProjectsPage from "./components/ProjectsPage";
 import ProjectPage from "./components/ProjectPage";
+import { BlogPage, PostPage } from "./components/BlogPage";
 import NoMatchPage from "./components/NoMatchPage";
 
 import React from 'react';
@@ -29,6 +30,12 @@ function App() {
           </Route>
           <Route exact path="/project">
             <ProjectPage/>
+          </Route>
+          <Route exact path="/blog">
+            <BlogPage/>
+          </Route>
+          <Route exact path="/post">
+            <PostPage/>
           </Route>
           <Route>
             <NoMatchPage/>

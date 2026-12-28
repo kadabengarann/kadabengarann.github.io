@@ -1,0 +1,79 @@
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+import parse from "html-react-parser";
+import DOMPurify from "dompurify";
+
+import "../style/blog.scss";
+import NoMatchPage from "./NoMatchPage";
+
+const posts = require("../posts").default;
+
+const showDate = (date) =>
+  new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+const BlogFooter = () => (
+  <footer className="blog_footer">
+    <p>Let’s talk about your next project!</p>
+    <a href="mailto:hey@ardhysatrio.com?subject=Hi" className="o-link">
+      hey@ardhysatrio.com
+    </a>
+  </footer>
+);
+
+export const BlogPage = () => {
+  useEffect(() => {
+    document.title = "Blog | Ardhy Satrio";
+  }, []);
+
+  return (
+    <div className="blog">
+      <h1 className="blog_heading">Blog</h1>
+      <ul className="blog_list">
+        {posts.map((post) => (
+          <li className="blog_item" key={post.id}>
+            <time dateTime={post.date}>{showDate(post.date)}</time>
+            <h2>
+              <a href={`/post?id=` + post.id} className="a-move">
+                {post.title}
+              </a>
+            </h2>
+            <p>{post.summary}</p>
+            <a href={`/post?id=` + post.id} className="o-link a-move">
+              Read post
+            </a>
+          </li>
+        ))}
+      </ul>
+      <BlogFooter />
+    </div>
+  );
+};
+
+export const PostPage = () => {
+  const id = new URLSearchParams(useLocation().search).get("id");
+  const post = posts.find((p) => p.id === id);
+
+  useEffect(() => {
+    if (post) document.title = post.title + " | Ardhy Satrio";
+  }, [post]);
+
+  if (!post) return <NoMatchPage />;
+
+  return (
+    <div className="blog">
+      <a href="/blog" className="o-link a-move blog_back">
+        All posts
+      </a>
+      <article className="post">
+        <time dateTime={post.date}>{showDate(post.date)}</time>
+        <h1 className="post_title">{post.title}</h1>
+        <div className="post_body">{parse(DOMPurify.sanitize(post.body))}</div>
+      </article>
+      <BlogFooter />
+    </div>
+  );
+};

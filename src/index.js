@@ -14,6 +14,9 @@ window.addEventListener("load", function () {
   loaded();
 })
 let scroll;
+// Blog pages use normal up and down scrolling instead of LocomotiveScroll.
+const isReading = /^\/(blog|post)\/?$/.test(window.location.pathname);
+if (isReading) document.body.classList.add("reading");
 
 async function loaded() {
   const loader = document.querySelector(".loader");
@@ -24,6 +27,7 @@ async function loaded() {
 
   await new Promise(resolve => setTimeout(resolve, 500));
   document.body.style.overflow = 'visible';
+  if (isReading) return;
   scroll = new LocomotiveScroll({
     el: document.querySelector("[data-scroll-container]"),
     smooth: true,
@@ -93,6 +97,7 @@ function closeMenu() {
 }
 
 window.addEventListener('resize', function(event) {
+    if (isReading) return;
     const width  = window.innerWidth || document.documentElement.clientWidth || 
 document.body.clientWidth;
 const height = window.innerHeight|| document.documentElement.clientHeight|| 
