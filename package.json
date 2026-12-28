@@ -8,7 +8,14 @@
   "default": "dist/index.html",
   "targets": {
     "default": {
-      "scopeHoist": false
+      "context": "browser",
+      "includeNodeModules": true,
+      "scopeHoist": false,
+      "engines": {
+        "browsers": [
+          "> 0.25%"
+        ]
+      }
     }
   },
   "scripts": {
