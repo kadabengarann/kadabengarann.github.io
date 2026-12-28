@@ -26,6 +26,7 @@ const person = {
   "@type": "Person",
   "@id": SITE + "/#person",
   name: NAME,
+  alternateName: "Muhammad Ardhy Satrio Jati",
   url: SITE + "/",
   jobTitle: "Web and Mobile Developer",
   email: "mailto:hey@ardhysatrio.com",
