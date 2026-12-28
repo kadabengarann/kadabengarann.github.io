@@ -95,6 +95,17 @@ body.reading {
   }
 }
 
+.post_projects {
+  margin-top: 3rem;
+  font-weight: 300;
+  font-size: 1.125rem;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
 .blog_footer {
   margin-top: 5rem;
   padding-top: 2rem;

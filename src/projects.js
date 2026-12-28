@@ -1,6 +1,8 @@
 const projects = [
   {
     id: "narasource",
+    searchTitle: "Narasource: Android App to Find Interviewees (Kotlin)",
+    searchDesc: "Narasource is a Kotlin Android app for finding trustworthy interviewees and meeting them in virtual meetings. Built by Ardhy Satrio at PT Media Kreasi Abadi.",
     name: "Narasource",
     shortName: "Narasource",
     role:"Mobile Developer",
@@ -17,6 +19,8 @@ const projects = [
   },
   {
     id: "wastecreative",
+    searchTitle: "WasteCreative: Household Waste Detection App (Android, TFLite)",
+    searchDesc: "WasteCreative is an Android app that detects household waste with machine learning and recommends crafts to make from it. A Google Bangkit capstone project.",
     name: "WasteCreative",
     shortName: "WasteCreative",
     role:"Mobile Developer",
@@ -33,6 +37,8 @@ const projects = [
   },
   {
     id: "quizpancasila",
+    searchTitle: "QuizPancasila: Pancasila and PKn Quiz Web App",
+    searchDesc: "QuizPancasila is an online quiz about Pancasila and Indonesian Civic Education (PKn), with lifelines and a leaderboard. Runs in the browser or as a PWA.",
     name: "QuizPancasila",
     shortName: "QuizPancasila",
     role:"Front-End Web Developer",
@@ -48,6 +54,8 @@ const projects = [
   },
   {
     id: "story-app",
+    searchTitle: "StoryApp: Kotlin Android App with Room and Google Maps",
+    searchDesc: "StoryApp is a Kotlin Android app for sharing stories, with offline data in Room, login and Google Maps. A Dicoding Intermediate Android submission.",
     name: "StoryApp",
     shortName: "StoryApp",
     role:"Mobile Developer",
@@ -63,6 +71,8 @@ const projects = [
   },
   {
     id: "useful-app-review-classification",
+    searchTitle: "App Review Classification with IndoBERT-BiLSTM",
+    searchDesc: "Undergraduate thesis project by Ardhy Satrio: an IndoBERT-BiLSTM model that sorts app reviews into useful or not useful, with 95.49% accuracy and a web demo.",
     name: "Useful App Review Classification",
     shortName: "Review Classification",
     role: "Researcher",
@@ -79,6 +89,8 @@ const projects = [
   },
   {
     id: "si-akre",
+    searchTitle: "SI-Akre: Sistem Informasi Akreditasi Teknik ULM (Laravel)",
+    searchDesc: "SI-Akre is a Laravel web application for entering and archiving accreditation documents at the Faculty of Engineering, Lambung Mangkurat University (ULM).",
     name: "Sistem Informasi Akreditasi Fakultas Teknik ULM",
     shortName: "SI-Akre FT ULM",
     role:"Web Developer",
@@ -94,6 +106,8 @@ const projects = [
   },
   {
     id: "bookshelf-app",
+    searchTitle: "Bookshelf App: Reading Tracker in Plain JavaScript",
+    searchDesc: "Bookshelf App is a web app for managing your book reading data, built with plain JavaScript, DOM events and Web Storage. Live demo available.",
     name: "Bookshelf App",
     shortName: "Bookshelf App",
     role:"FullStack Web Developer",
@@ -108,6 +122,8 @@ const projects = [
   },
   {
     id: "todo-app",
+    searchTitle: "Todo List App with Dark Mode and Drag and Drop",
+    searchDesc: "A todo list web app with a dark and light theme and drag and drop sorting, built in JavaScript for a Frontend Mentor challenge. Live demo available.",
     name: "Todo list App",
     shortName: "TodoApp",
     role:"Front-End Web Developer",
@@ -122,6 +138,8 @@ const projects = [
   },
   {
     id: "joki-ku",
+    searchTitle: "Joki-ku: Landing Page in HTML, CSS and JavaScript",
+    searchDesc: "Joki-ku is a landing page built with HTML, CSS and JavaScript by Ardhy Satrio, front-end web developer. Live demo available.",
     name: "Joki-ku's landing page",
     shortName: "Joki-ku",
     role:"Front-End Web Developer",
@@ -136,6 +154,8 @@ const projects = [
 },
   {
     id: "osom-game",
+    searchTitle: "Rock Paper Scissors Game in JavaScript",
+    searchDesc: "A Rock Paper Scissors browser game built with HTML, CSS and JavaScript for a Frontend Mentor challenge. Play the live demo.",
     name: "Rock Paper Scissors Game",
     shortName: "Rock-Paper-Scissors",
     role:"Front-End Web Developer",

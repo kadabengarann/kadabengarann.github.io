@@ -7,6 +7,7 @@ import "../style/blog.scss";
 import NoMatchPage from "./NoMatchPage";
 
 const posts = require("../posts").default;
+const projects = require("../projects").default;
 
 const showDate = (date) =>
   new Date(date + "T00:00:00").toLocaleDateString("en-GB", {
@@ -58,10 +59,11 @@ export const PostPage = () => {
   const post = posts.find((p) => p.id === id);
 
   useEffect(() => {
-    if (post) document.title = post.title + " | Ardhy Satrio";
+    if (post) document.title = (post.searchTitle || post.title) + " | Ardhy Satrio";
   }, [post]);
 
   if (!post) return <NoMatchPage />;
+  const related = projects.filter((p) => (post.projects || []).includes(p.id));
 
   return (
     <div className="blog">
@@ -72,6 +74,17 @@ export const PostPage = () => {
         <time dateTime={post.date}>{showDate(post.date)}</time>
         <h1 className="post_title">{post.title}</h1>
         <div className="post_body">{parse(DOMPurify.sanitize(post.body))}</div>
+        {related.length > 0 && (
+          <p className="post_projects">
+            Projects in this story:{" "}
+            {related.map((p, i) => (
+              <React.Fragment key={p.id}>
+                {i > 0 && ", "}
+                <a href={"/project?id=" + p.id}>{p.name}</a>
+              </React.Fragment>
+            ))}
+          </p>
+        )}
       </article>
       <BlogFooter />
     </div>

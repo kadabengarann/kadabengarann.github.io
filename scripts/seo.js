@@ -69,14 +69,14 @@ const pages = [
   ...projects.map((p) => ({
     file: `project-${p.id}.html`,
     url: "/project?id=" + p.id,
-    title: `${p.name} | ${NAME}`,
-    description: short(plain(p.desc)),
+    title: `${p.searchTitle || p.name} | ${NAME}`,
+    description: p.searchDesc || short(plain(p.desc)),
     text: `<h1>${esc(p.name)}</h1><p>${esc(p.role)}</p><p>${esc(plain(p.desc))}</p><p>${link("/projects", "All projects")}</p>`,
   })),
   ...posts.map((p) => ({
     file: `post-${p.id}.html`,
     url: "/post?id=" + p.id,
-    title: `${p.title} | ${NAME}`,
+    title: `${p.searchTitle || p.title} | ${NAME}`,
     description: short(p.summary),
     type: "article",
     date: p.date,
@@ -84,7 +84,7 @@ const pages = [
       { "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.date, url: `${SITE}/post?id=${p.id}`, author: { "@id": person["@id"] } },
       person,
     ],
-    text: `<h1>${esc(p.title)}</h1><p>${p.date}</p>${p.body.replace(/<img\b[^>]*>/g, "")}<p>${link("/blog", "All posts")}</p>`,
+    text: `<h1>${esc(p.title)}</h1><p>${p.date}</p>${p.body.replace(/<img\b[^>]*>/g, "")}${(p.projects || []).map((id) => `<p>${link("/project?id=" + id, projects.find((x) => x.id === id).name)}</p>`).join("")}<p>${link("/blog", "All posts")}</p>`,
   })),
 ];
 

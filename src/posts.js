@@ -1,10 +1,13 @@
 // Blog posts, newest first. "body" is HTML; put pictures in ./img/blog and use require() for them.
+// Optional: "searchTitle" is the title for search engines, "projects" lists project ids to link below the post.
 const posts = [
   {
     id: "life-after-bangkit",
     title: "Life After Bangkit",
     date: "2023-05-25",
     summary: "How Bangkit Academy shaped my path as an Android developer.",
+    searchTitle: "Life After Bangkit Academy: Becoming an Android Developer",
+    projects: ["narasource", "wastecreative"],
     body: `
       <h3 id="heading-introduction">Introduction:</h3>
       
