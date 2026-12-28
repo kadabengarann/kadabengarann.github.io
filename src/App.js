@@ -10,6 +10,14 @@ import { BrowserRouter as Router, Route, Switch, useLocation } from "react-route
 
 import "./style/main.scss";
 
+const projects = require("./projects").default;
+
+// An unknown project shows the "not found" page instead of an empty one.
+function ProjectRoute() {
+  const id = new URLSearchParams(useLocation().search).get("id");
+  return projects.some((p) => p.id === id) ? <ProjectPage /> : <NoMatchPage />;
+}
+
 function App() {
   return (
     <Router>
@@ -29,7 +37,7 @@ function App() {
             <ProjectsPage />
           </Route>
           <Route exact path="/project">
-            <ProjectPage/>
+            <ProjectRoute/>
           </Route>
           <Route exact path="/blog">
             <BlogPage/>
