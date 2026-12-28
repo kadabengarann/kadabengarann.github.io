@@ -19,7 +19,7 @@ const Home = () => {
             <span>Ardhy</span> Satrio
           </h1>
           <div className="home_keyvisual" data-scroll data-scroll-speed="-2">
-            <img src={require("../img/bg-jumbo-4.jpg")} alt="" />
+            <img src={require("../img/bg-jumbo-4.webp")} alt="" />
           </div>
         </div>
       </section>
