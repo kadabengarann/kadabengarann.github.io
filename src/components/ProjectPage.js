@@ -1,5 +1,4 @@
 import React from "react";
-import { useState, useEffect, useRef } from "react";
 
 import { useLocation } from "react-router-dom";
 import parse from 'html-react-parser';
@@ -8,6 +7,8 @@ import DOMPurify from 'dompurify';
 import Footer from "./Footer";
 import "../style/project.scss";
 import NoMatchPage from "./NoMatchPage";
+import DepthCollage from "./DepthCollage";
+import SlidingTitle from "./SlidingTitle";
 const TechStacks = require("../TechStacks").default;
 
 const projects = require("../projects").default;
@@ -53,13 +54,8 @@ const ProjectPage = () => {
   });
   console.log("eh");
   //  selectedObject = filterById(TechStacks, project.tech[0]);
-  const refs = useRef(null);
-  const marqconts = useRef(null);
-  const speeds = 5;
-  
   const descFromJSON = project.desc;
 
-  let duration = (project.name.length * 20 + 100) / speeds;
   const htmlFrom  = (htmlString) => {
           const cleanHtmlString = DOMPurify.sanitize(htmlString,
             { USE_PROFILES: { html: true } });
@@ -67,94 +63,14 @@ const ProjectPage = () => {
           return html;
   }
 
-  useEffect(() => {
-    console.log("lebar", refs.current.offsetWidth);
-    // duration = (refs.current.offsetWidth *2 ) / speeds;
-    console.log(duration);
-    marqconts.current.style.animationDuration = `${duration}s`;
-  }, []);
   return (
     <>
       {project ? (
         <section className="section2" data-scroll-section id="data-sec2">
           <div className="content_section" data-scroll data-scroll-speed="0">
             <div className="projects_section -detail" id="direction">
-              <h1
-                className="section-title project"
-                data-scroll-call="testEvent1"
-                data-scroll-repeat="true"
-                data-scroll
-                // data-scroll-offset="-1000"
-              >
-                <div
-                  className="section-title-container"
-                  data-scroll
-                  data-scroll-direction="horizontal"
-                  data-scroll-speed="2"
-                  data-scroll-target="#direction"
-                >
-                  <div
-                    ref={marqconts}
-                    className="section-title-marquee -detail"
-                  >
-                    <div className="section-title-inner">
-                      <span ref={refs} className="section-title-inner-text">
-                        {project.name}
-                      </span>
-                    </div>
-                    <div className="section-title-inner" aria-hidden="true">
-                      <span className="section-title-inner-text">
-                        {project.name}
-                      </span>
-                    </div>
-                    <div className="section-title-inner" aria-hidden="true">
-                      <span className="section-title-inner-text">
-                        {project.name}
-                      </span>
-                    </div>
-                    <div className="section-title-inner" aria-hidden="true">
-                      <span className="section-title-inner-text">
-                        {project.name}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </h1>
-              <div className="project_images" data-scroll>
-                <div className="project_images_grid">
-                  <div className="o-layout_item project_images_col bottom">
-                    <div
-                      className="project_image_wrapper"
-                    >
-                      <img src={project.img} srcSet={`${project.imgSmall} 720w, ${project.img} 1200w`} sizes="(max-width: 1024px) 60vw, 600px" alt={project.name + ": " + project.alt} />
-                    </div>
-                  </div>
-                  <div className="o-layout_item project_images_col top">
-                    {" "}
-                    <div
-                      className="project_image_wrapper"
-                      data-scroll
-                      data-scroll-speed="-0.7"
-                    >
-                      <img src={project.img2} srcSet={`${project.img2Small} 720w, ${project.img2} 1080w`} sizes="(max-width: 1024px) 60vw, 600px" fetchpriority="high" alt={project.name + ": " + project.alt2} />
-                    </div>
-                  </div>
-                  <div className="c-brand_logo_wrapper_wrapper">
-                  <figure className="c-brand_logo_wrapper -top">
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      className="c-brand_logo"
-                      title="Click to visit project page"
-                      data-pjax-state=""
-                    >
-                      {project.shortName}
-                    </a>
-                  </figure>
-
-                  </div>
-                </div>
-              </div>
+              <SlidingTitle text={project.name} className="project" range={2600} />
+              <DepthCollage projects={[project]} single />
               <div className="project_content bottom">
                 <div className="project_content_inner" data-scroll>
                   <p className="project_content_text">

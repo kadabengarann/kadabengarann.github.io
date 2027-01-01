@@ -27,7 +27,8 @@ const firstLine = (html) => {
   return end > 0 ? text.slice(0, end + 1) : text;
 };
 
-const DepthCollage = ({ projects }) => {
+// "single" is the version on a project's own page: clean picture without the name, and the badge opens the project itself.
+const DepthCollage = ({ projects, single = false }) => {
   const wall = useRef(null);
 
   useEffect(() => {
@@ -37,7 +38,7 @@ const DepthCollage = ({ projects }) => {
     const spreads = [...root.querySelectorAll(".spread")].map((el) => {
       const get = (n) => el.querySelector(`.spread_${n}`);
       return { el, frame: get("frame"), img: get("frame img"), ink: get("ink"), title: get("title"),
-        layers: Object.keys(DEPTH).map((n) => ({ n, el: get(n), d: DEPTH[n] })) };
+        layers: Object.keys(DEPTH).map((n) => ({ n, el: get(n), d: DEPTH[n] })).filter((l) => l.el) };
     });
     const mouse = { x: 0, y: 0 }, eye = { x: 0, y: 0 };
     let frame, last = null, speed = 0, seen = "";
@@ -48,7 +49,8 @@ const DepthCollage = ({ projects }) => {
       spreads.forEach((s) => {
         const b = s.el.getBoundingClientRect();
         s.x = b.left - box.left; s.y = b.top - box.top; s.w = b.width; s.h = b.height;
-        s.inkX = s.title.offsetLeft - s.frame.offsetLeft; s.inkY = s.title.offsetTop - s.frame.offsetTop;
+        if (s.title) s.inkX = s.title.offsetLeft - s.frame.offsetLeft;
+        if (s.title) s.inkY = s.title.offsetTop - s.frame.offsetTop;
       });
       seen = "";
     };
@@ -69,12 +71,13 @@ const DepthCollage = ({ projects }) => {
       seen = now;
 
       const turn = still.matches || up ? 0 : clamp(speed * -0.22, -7, 7);
-      spreads.forEach((s) => {
+      spreads.forEach((s, i) => {
         const from = up ? box.top + s.y : box.left + s.x, size = up ? s.h : s.w, view = up ? vh : vw;
         const near = from < view * 1.5 && from + size > -view * 0.5;
         if (near !== s.near) { s.near = near; s.el.classList.toggle("near", near); }
         if (!near) return;
-        const off = still.matches ? 0 : clamp(from + size / 2 - view / 2, -view, view) * (up ? 0.45 : 1);
+        // The first one hardly moves while it comes in, so it never slides over the "Projects" title before it.
+        const off = still.matches ? 0 : clamp(from + size / 2 - view / 2, -view, view * (i ? 1 : 0.14)) * (up ? 0.45 : 1);
         const at = (d) => (up ? [0, off * d] : [off * d - eye.x * d * 190, eye.y * d * -120]);
         s.layers.forEach((l) => {
           const [x, y] = at(up && l.n === "title" ? 0.02 : l.d);
@@ -136,7 +139,7 @@ const DepthCollage = ({ projects }) => {
   };
 
   return (
-    <div className="collage" ref={wall}>
+    <div className={`collage${single ? " -single" : ""}`} ref={wall}>
       {projects.map((project, i) => {
         const { cut: [l, t, r, b] = [0, 0, 1, 1], tone, fade } = LOOK[project.id] || { tone: "#e4e4e2" };
         const ratio = ((r - l) * 1120) / ((b - t) * 950);
@@ -151,20 +154,36 @@ const DepthCollage = ({ projects }) => {
           width: `${100 / (r - l)}%`, height: `${100 / (b - t)}%`,
           transformOrigin: `${((l + r) / 2) * 100}% ${((t + b) / 2) * 100}%`,
         };
+        const picture = (
+          <img style={cut} src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`}
+            sizes="(max-width: 1024px) 110vw, 90vh" loading={i < 2 ? "eager" : "lazy"}
+            alt={`${project.name}: ${project.alt}`} draggable="false" />
+        );
+        const small = (
+          <div className="spread_small">
+            <img src={project.img2Small} loading={i < 2 ? "eager" : "lazy"} alt={`${project.name}: ${project.alt2}`} draggable="false" />
+          </div>
+        );
+        if (single) return (
+          <article className="spread --a" key={project.id} style={look}>
+            <div className="spread_tone" aria-hidden="true"></div>
+            <div className="spread_frame">{picture}</div>
+            {small}
+            {project.demo && project.demo !== "#" && (
+              <a className="spread_badge" href={project.demo} target="_blank" rel="noopener" aria-label={`Open ${project.name}`}><span>Open</span></a>
+            )}
+          </article>
+        );
         return (
           <article className={`spread --${"abc"[i % 3]}`} key={project.id} style={look}>
             <div className="spread_tone" aria-hidden="true"></div>
             <h2 className="spread_title">{name}</h2>
             <a className="spread_frame" href={url} onClick={enter} aria-label={`View ${project.name}`}>
-              <img style={cut} src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`}
-                sizes="(max-width: 1024px) 110vw, 90vh" loading={i < 2 ? "eager" : "lazy"}
-                alt={`${project.name}: ${project.alt}`} draggable="false" />
+              {picture}
               {/* Same name, same place, but only visible inside the picture: lets the letters change colour there. */}
               <span className="spread_ink" aria-hidden="true">{name}</span>
             </a>
-            <div className="spread_small">
-              <img src={project.img2Small} loading={i < 2 ? "eager" : "lazy"} alt={`${project.name}: ${project.alt2}`} draggable="false" />
-            </div>
+            {small}
             <div className="spread_text">
               <p className="spread_kind">{project.category}, {(KIND[project.type] || project.type).toLowerCase()}</p>
               <p>{firstLine(project.desc)}</p>

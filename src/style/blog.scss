@@ -17,28 +17,88 @@ body.reading {
   }
 }
 
+// Same letters as the project names.
 .blog_heading,
-.post_title {
-  font-family: "Outfit", sans-serif;
-  font-weight: 200;
-  line-height: 1.1;
+.post_title,
+.cover_title,
+.cover_ink {
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+// A picture on a flat colour with the title across its lower left corner: black outside, white inside, like the projects.
+.blog {
+  --tone: #f6cdd0;
+  --fade: #8f1420;
+  --hang: 3.5rem;
+  --size: 5rem;
+}
+.cover {
+  display: block;
+  position: relative;
+  padding: 2.5rem 0 0 var(--hang);
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 55%;
+    height: calc(100% + 2rem);
+    background: var(--tone);
+  }
+
+  &.-about {
+    --tone: #cfe0fb;
+    --fade: #34418f;
+    .cover_frame { aspect-ratio: 16 / 8; }
+  }
+}
+.cover_frame {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1400 / 787;
+
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--size) * 1.7);
+    background: linear-gradient(to top, var(--fade), transparent);
+    opacity: 0.9;
+  }
+}
+.cover_title,
+.cover_ink {
+  position: absolute;
+  z-index: 1;
+  font-size: var(--size);
+  white-space: nowrap;
+}
+.cover_ink {
+  left: calc(var(--hang) * -0.6);
+  bottom: 0.14em;
+  color: #fff;
+}
+.blog .cover_title {
+  position: relative;
+  z-index: 0;
+  left: calc(var(--hang) * 0.4);
+  margin: -1.14em 0 calc(0.14em + 3.5rem);
+  pointer-events: none;
 }
 
 .blog_heading {
-  font-size: 7.5em;
+  font-size: 6.5em;
   margin-bottom: 4rem;
 }
 
 .blog_item {
-  padding: 2.5rem 0;
-  border-top: 1px solid #ccc;
-
-  h2 {
-    font-weight: 400;
-    font-size: 2.4rem;
-    line-height: 1.2;
-    margin: 0.5rem 0 0.75rem;
-  }
+  padding: 0 0 2.5rem;
 
   p {
     font-weight: 300;
@@ -76,6 +136,25 @@ body.reading {
     margin: 0 0 1rem;
   }
 
+  p:has(> img) {
+    position: relative;
+    margin: 3rem 0 3.5rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: -1.5rem;
+      top: 1.5rem;
+      width: 50%;
+      height: 100%;
+      background: var(--tone);
+    }
+
+    img { position: relative; }
+  }
+
+  p:nth-of-type(2n):has(> img)::before { left: auto; right: -1.5rem; }
+
   hr {
     border: 0;
     border-top: 1px solid #ccc;
@@ -86,7 +165,6 @@ body.reading {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 14px;
   }
 
   a {
@@ -127,9 +205,7 @@ body.reading {
     margin-bottom: 2.5rem;
   }
 
-  .blog_item h2 {
-    font-size: 1.9rem;
-  }
+  .blog { --hang: 1.5rem; --size: 2.5rem; }
 
   .post_title {
     font-size: 2.75rem;

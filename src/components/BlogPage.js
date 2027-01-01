@@ -36,12 +36,18 @@ export const BlogPage = () => {
       <ul className="blog_list">
         {posts.map((post) => (
           <li className="blog_item" key={post.id}>
-            <time dateTime={post.date}>{showDate(post.date)}</time>
-            <h2>
+            <a href={`/post?id=` + post.id} className="cover a-move" aria-hidden="true" tabIndex="-1">
+              <span className="cover_frame">
+                <img src={post.cover} alt="" />
+                <span className="cover_ink">{post.title}</span>
+              </span>
+            </a>
+            <h2 className="cover_title">
               <a href={`/post?id=` + post.id} className="a-move">
                 {post.title}
               </a>
             </h2>
+            <time dateTime={post.date}>{showDate(post.date)}</time>
             <p>{post.summary}</p>
             <a href={`/post?id=` + post.id} className="o-link a-move">
               Read post

@@ -2,7 +2,8 @@ import {useState} from 'react';
 
 import React from "react";
 import Footer from "./Footer";
-import ProjectList from './ProjectList';
+import DepthCollage from './DepthCollage';
+import SlidingTitle from './SlidingTitle';
 import Pdf from 'url:../pdf/Resume-Ardhy-Satrio.pdf';
 const projects = require("../projects").default;
 
@@ -67,42 +68,10 @@ const Home = () => {
             </div>
             <hr className="divider" />
           </div>
-          <div className="projects_section" id="direction">
-            <h1
-              className="section-title"
-              data-scroll-call="testEvent1"
-              data-scroll-repeat="true"
-              data-scroll
-              // data-scroll-offset="-1000"
-            >
-              <div
-                className="section-title-container"
-                data-scroll
-                data-scroll-direction="horizontal"
-                data-scroll-speed="2"
-                data-scroll-target="#direction"
-              >
-                <div className="section-title-marquee">
-                <div className="section-title-inner">
-                  <span className="section-title-inner-text">Projects</span>
-                </div>
-                <div className="section-title-inner">
-                  <span className="section-title-inner-text">Projects</span>
-                </div>
-                <div className="section-title-inner">
-                  <span className="section-title-inner-text">Projects</span>
-                </div>
-                <div className="section-title-inner">
-                  <span className="section-title-inner-text">Projects</span>
-                </div>
-                </div>
-              </div>
-            </h1>
-            {projects.slice(0, 3).map((project, index) => (
-              <div key={index}>
-                <ProjectList project={project}/>
-              </div>
-            ))}                  <div className="c-brand_logo_wrapper_wrapper -middle"  data-scroll>
+          <div className="projects_section -home" id="direction">
+            <SlidingTitle text="Projects" range={1820} />
+            <DepthCollage projects={projects.slice(0, 3)} />
+                  <div className="c-brand_logo_wrapper_wrapper -middle"  data-scroll>
             <figure className="c-brand_logo_wrapper -middle">
               <a href="/projects" className="c-brand_logo a-move" data-pjax-state="">
                 See All

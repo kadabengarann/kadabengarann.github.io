@@ -4,7 +4,7 @@
 // target keeps the length of the original page instead of this longer one.
 .title_range { display: none; }
 @media screen and (min-width: 1025px) {
-  .title_range { display: block; position: absolute; top: 0; left: 0; width: 4700px; height: 1px; pointer-events: none; }
+  .title_range { display: block; position: absolute; top: 0; left: 0; height: 1px; pointer-events: none; }
 }
 // Same pace as before. It moves by exactly one of its six words with a spare one on each side, so the loop never shows a gap.
 .section-title-marquee.--loop { animation: titleLoop 10.5s linear infinite; }
@@ -142,6 +142,16 @@
   @include at(badge, "var(--w) + 17", 74);
 }
 
+// On a project's own page the text follows next to it.
+.collage.-single {
+  padding: 0;
+  flex-shrink: 0;
+  .spread { width: calc(var(--u) * (var(--w) + 36)); }
+  .spread_frame::after { display: none; }
+}
+.projects_section.-detail .project_content { flex-shrink: 0; width: 58rem; padding-left: 3.5rem; }
+.projects_section.-home { padding-right: 120px; }
+
 .collage_zoom {
   position: fixed;
   z-index: 998;
@@ -175,4 +185,9 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .spread_text { transition: none; }
+}
+@media screen and (max-width: 1024px) {
+  .projects_section.-home, .projects_section.-detail { padding-left: 0; padding-right: 0; }
+  .collage.-single { padding: 0; .spread { width: calc(var(--u) * 100); margin-bottom: 0; padding-bottom: calc(var(--u) * 38); } }
+  .projects_section.-detail .project_content { width: auto; margin-top: 0; padding: 1.5rem; }
 }

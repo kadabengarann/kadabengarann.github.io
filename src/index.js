@@ -14,8 +14,8 @@ window.addEventListener("load", function () {
   loaded();
 })
 let scroll;
-// The projects page is longer than the others, so one scroll step moves further there.
-const scrollStep = /^\/projects\/?$/.test(window.location.pathname) ? 1.8 : 1;
+// The home page and the projects page are longer, so one scroll step moves further there.
+const scrollStep = { "/projects": 1.8, "/": 1.3 }[window.location.pathname.replace(/(.)\/$/, "$1")] || 1;
 // Blog pages use normal up and down scrolling instead of LocomotiveScroll.
 const isReading = /^\/(blog|post|about)\/?$/.test(window.location.pathname);
 if (isReading) document.body.classList.add("reading");
