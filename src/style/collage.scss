@@ -1,12 +1,5 @@
 // Projects as flat collages with depth: layers slide at different speeds on the sideways scroll.
 // Everything is measured in --u (1% of the screen height; on phones about 1% of the width).
-// Manrope 500 with the overlapping shapes inside letters merged, so the outline has no inner lines.
-@font-face {
-  font-family: "Manrope Title";
-  src: url("../fonts/manrope-title.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
 .collage {
   --u: 1vh;
   display: flex;
@@ -28,14 +21,12 @@
 .spread_text,
 .spread_badge { position: absolute; }
 .spread.near {
-  .spread_tone, .spread_title, .spread_small, .spread_badge, .spread_frame, .spread_frame img, .spread_ink { will-change: transform; }
+  .spread_tone, .spread_title, .spread_small, .spread_badge, .spread_frame, .spread_frame img { will-change: transform; }
 }
 
 .spread_tone { background: var(--tone); }
-.spread_title,
-.spread_ink {
+.spread_title {
   font-size: calc(var(--type) * var(--u));
-  font-family: "Manrope Title", "Manrope", sans-serif;
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -48,13 +39,6 @@
   overflow: hidden;
   background: #fff;
   img { position: absolute; max-width: none; object-fit: cover; }
-}
-.spread_ink {
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: transparent;
-  -webkit-text-stroke: 1.6px var(--ink);
 }
 .spread_small {
   width: calc(var(--u) * 27);
@@ -99,7 +83,7 @@
   @include at(tone, "6", 8);
   .spread_tone { width: calc(var(--u) * 46); height: calc(var(--u) * 62); }
   @include at(frame, "16", 17);
-  @include at(title, "3", "var(--h) + 7");
+  @include at(title, "6", "var(--h) + 18");
   @include at(small, "var(--w) + 5", 56);
   @include at(text, "var(--w) + 22", 29);
   @include at(badge, "var(--w) + 9", 11);
@@ -109,7 +93,7 @@
   @include at(tone, "var(--w) - 14", 30);
   .spread_tone { width: calc(var(--u) * 44); height: calc(var(--u) * 62); }
   @include at(frame, "20", 32);
-  @include at(title, "var(--w) * 0.45 + 16", 25);
+  @include at(title, "var(--w) * 0.3 + 20", "29 - var(--type)");
   @include at(small, "4", 9);
   @include at(text, "var(--w) + 26", 50);
   @include at(badge, "var(--w) + 12", 78);
@@ -119,11 +103,11 @@
   @include at(tone, "var(--w) * 0.3", 5);
   .spread_tone { width: calc(var(--u) * 60); height: calc(var(--u) * 40); }
   @include at(frame, "8", 12);
-  @include at(title, "var(--w) * 0.3 + 4", "var(--h) + 2");
+  @include at(title, "8", "var(--h) + 13");
   @include at(small, "var(--w) + 2", 13);
-  @include at(text, "14", 78);
+  @include at(text, "9", "var(--h) + 15 + var(--type)");
   .spread_text { width: calc(var(--u) * 62); }
-  @include at(badge, "1", 48);
+  @include at(badge, "var(--w) + 20", 50);
 }
 
 .collage_zoom {
@@ -142,18 +126,16 @@
     width: calc(var(--u) * 100);
     height: auto;
     margin: 0 auto 90px;
-    padding-top: calc(var(--u) * (8 + 82 / var(--ratio) + 30));
+    padding-top: calc(var(--u) * (8 + 82 / var(--ratio) + 19));
     .spread_frame { left: calc(var(--u) * 9); top: calc(var(--u) * 8); width: calc(var(--u) * 82); height: calc(var(--u) * 82 / var(--ratio)); }
     .spread_tone { left: 0; top: 0; width: calc(var(--u) * 52); height: calc(var(--u) * 50); }
-    .spread_title { left: calc(var(--u) * 4); top: calc(var(--u) * (8 + 82 / var(--ratio) - 8)); }
-    .spread_small { left: calc(var(--u) * 66); top: calc(var(--u) * (8 + 82 / var(--ratio) + 7)); width: calc(var(--u) * 27); height: calc(var(--u) * 36); }
-    .spread_text { position: relative; left: calc(var(--u) * 9); top: calc(var(--u) * -14); width: calc(var(--u) * 52); min-width: 0; }
+    .spread_title { left: calc(var(--u) * 8); top: calc(var(--u) * (8 + 82 / var(--ratio) + 3)); }
+    .spread_small { left: calc(var(--u) * 66); top: calc(var(--u) * (8 + 82 / var(--ratio) + 20)); width: calc(var(--u) * 27); height: calc(var(--u) * 36); }
+    .spread_text { position: relative; left: calc(var(--u) * 9); top: 0; width: calc(var(--u) * 52); min-width: 0; min-height: calc(var(--u) * 42); }
     .spread_badge { left: calc(var(--u) * 78); top: calc(var(--u) * 1); width: 72px; height: 72px; min-width: 0; min-height: 0; }
   }
   .spread.--b .spread_tone { left: calc(var(--u) * 48); }
-  .spread_title, .spread_ink { font-size: calc(min(var(--type), 11) * var(--u)); }
-  // Thin outlines are hard to read this small: solid letters that change colour on the picture.
-  .spread_ink { color: var(--ink); -webkit-text-stroke: 0; }
+  .spread_title { left: calc(var(--u) * 9); font-size: calc(min(var(--type), 11) * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spread_text { transition: none; }

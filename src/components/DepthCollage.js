@@ -2,17 +2,17 @@ import React, { useEffect, useRef } from "react";
 import "../style/collage.scss";
 
 // Per project: the part of the picture to show (left, top, right, bottom, 0 to 1),
-// the flat colour behind it, and the ink for the title outline on top of the picture.
+// and the flat colour behind it.
 const LOOK = {
-  narasource: { cut: [0.124, 0.243, 0.884, 0.757], tone: "#cfe0fb", ink: "#111" },
-  wastecreative: { cut: [0.063, 0.251, 0.936, 0.751], tone: "#c6ecd0", ink: "#111" },
-  quizpancasila: { tone: "#f3c9d2", ink: "#111" },
-  "story-app": { tone: "#ccd3fa", ink: "#111" },
-  "useful-app-review-classification": { cut: [0.03, 0.15, 0.97, 0.81], tone: "#e4e4e2", ink: "#111" },
-  "si-akre": { cut: [0.112, 0.246, 0.888, 0.755], tone: "#ead8bd", ink: "#fff" },
-  "bookshelf-app": { tone: "#9fd6da", ink: "#fff" },
-  "todo-app": { tone: "#d5cdec", ink: "#fff" },
-  "osom-game": { tone: "#ecd6ca", ink: "#fff" },
+  narasource: { cut: [0.124, 0.243, 0.884, 0.757], tone: "#cfe0fb" },
+  wastecreative: { cut: [0.063, 0.251, 0.936, 0.751], tone: "#c6ecd0" },
+  quizpancasila: { tone: "#f3c9d2" },
+  "story-app": { tone: "#ccd3fa" },
+  "useful-app-review-classification": { cut: [0.03, 0.15, 0.97, 0.81], tone: "#e4e4e2" },
+  "si-akre": { cut: [0.112, 0.246, 0.888, 0.755], tone: "#ead8bd" },
+  "bookshelf-app": { tone: "#9fd6da" },
+  "todo-app": { tone: "#d5cdec" },
+  "osom-game": { tone: "#ecd6ca" },
 };
 // How far each layer stands in front of (+) or behind (-) the picture. Further apart = more depth.
 const DEPTH = { tone: -0.16, title: 0.07, small: 0.17, badge: 0.27 };
@@ -34,7 +34,7 @@ const DepthCollage = ({ projects }) => {
     const small = window.matchMedia("(max-width: 1024px)");
     const spreads = [...root.querySelectorAll(".spread")].map((el) => {
       const get = (n) => el.querySelector(`.spread_${n}`);
-      return { el, frame: get("frame"), img: get("frame img"), ink: get("ink"), title: get("title"),
+      return { el, frame: get("frame"), img: get("frame img"),
         layers: Object.keys(DEPTH).map((n) => ({ n, el: get(n), d: DEPTH[n] })) };
     });
     const mouse = { x: 0, y: 0 }, eye = { x: 0, y: 0 };
@@ -46,15 +46,12 @@ const DepthCollage = ({ projects }) => {
       spreads.forEach((s) => {
         const b = s.el.getBoundingClientRect();
         s.x = b.left - box.left; s.y = b.top - box.top; s.w = b.width; s.h = b.height;
-        s.inkX = s.title.offsetLeft - s.frame.offsetLeft; s.inkY = s.title.offsetTop - s.frame.offsetTop;
-        s.ink.style.width = `${s.title.offsetWidth}px`;
       });
       seen = "";
     };
     const sizes = new ResizeObserver(measure);
     sizes.observe(root);
     measure();
-    document.fonts.ready.then(measure);
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
@@ -75,14 +72,10 @@ const DepthCollage = ({ projects }) => {
         if (!near) return;
         const off = still.matches ? 0 : clamp(from + size / 2 - view / 2, -view, view) * (up ? 0.45 : 1);
         const at = (d) => (up ? [0, off * d] : [off * d - eye.x * d * 190, eye.y * d * -120]);
-        let t = [0, 0];
         s.layers.forEach((l) => {
-          const [x, y] = at(l.d);
-          if (l.n === "title") t = [x, y];
+          const [x, y] = at(up && l.n === "title" ? 0.02 : l.d);
           l.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
         });
-        // The outline sits inside the picture but follows the solid title behind it exactly.
-        s.ink.style.transform = `translate3d(${(s.inkX + t[0]).toFixed(1)}px,${(s.inkY + t[1]).toFixed(1)}px,0)`;
         // The picture drifts inside its frame, like looking through a window.
         const drift = (clamp(off / view, -1, 1) * 4).toFixed(2);
         s.img.style.transform = up ? `scale(1.1) translate3d(0,${drift}%,0)` : `scale(1.1) translate3d(${drift}%,0,0)`;
@@ -140,14 +133,14 @@ const DepthCollage = ({ projects }) => {
   return (
     <div className="collage" ref={wall}>
       {projects.map((project, i) => {
-        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone, ink } = LOOK[project.id] || { tone: "#e4e4e2", ink: "#111" };
+        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone } = LOOK[project.id] || { tone: "#e4e4e2" };
         const ratio = ((r - l) * 1120) / ((b - t) * 950);
         const url = `/project?id=${project.id}`;
         const name = project.shortName || project.name;
-        const h = ratio > 1.4 ? 47 : 56;
+        const h = ratio > 1.4 ? 47 : i % 3 === 2 ? 50 : 54;
         // In the first composition the title must end before the small picture on its right.
-        const type = Math.min(14, 190 / name.length, i % 3 ? 99 : (h * ratio * 1.9) / name.length);
-        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--ink": ink, "--type": type };
+        const type = Math.min(14, 190 / name.length, i % 3 ? 99 : (h * ratio * 1.75) / name.length);
+        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--type": type };
         const cut = {
           left: `${(-l / (r - l)) * 100}%`, top: `${(-t / (b - t)) * 100}%`,
           width: `${100 / (r - l)}%`, height: `${100 / (b - t)}%`,
@@ -161,7 +154,6 @@ const DepthCollage = ({ projects }) => {
               <img style={cut} src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`}
                 sizes="(max-width: 1024px) 110vw, 90vh" loading={i < 2 ? "eager" : "lazy"}
                 alt={`${project.name}: ${project.alt}`} draggable="false" />
-              <span className="spread_ink" aria-hidden="true">{name}</span>
             </a>
             <div className="spread_small">
               <img src={project.img2Small} loading={i < 2 ? "eager" : "lazy"} alt={`${project.name}: ${project.alt2}`} draggable="false" />
