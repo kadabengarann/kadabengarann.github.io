@@ -15,7 +15,7 @@ window.addEventListener("load", function () {
 })
 let scroll;
 // Blog pages use normal up and down scrolling instead of LocomotiveScroll.
-const isReading = /^\/(blog|post)\/?$/.test(window.location.pathname);
+const isReading = /^\/(blog|post|about)\/?$/.test(window.location.pathname);
 if (isReading) document.body.classList.add("reading");
 
 async function loaded() {

@@ -102,17 +102,17 @@ const ProjectPage = () => {
                         {project.name}
                       </span>
                     </div>
-                    <div className="section-title-inner">
+                    <div className="section-title-inner" aria-hidden="true">
                       <span className="section-title-inner-text">
                         {project.name}
                       </span>
                     </div>
-                    <div className="section-title-inner">
+                    <div className="section-title-inner" aria-hidden="true">
                       <span className="section-title-inner-text">
                         {project.name}
                       </span>
                     </div>
-                    <div className="section-title-inner">
+                    <div className="section-title-inner" aria-hidden="true">
                       <span className="section-title-inner-text">
                         {project.name}
                       </span>
@@ -125,10 +125,9 @@ const ProjectPage = () => {
                   <div className="o-layout_item project_images_col bottom">
                     <div
                       className="project_image_wrapper"
-                      style={{
-                        backgroundImage: "url(" + project.img + ")",
-                      }}
-                    ></div>
+                    >
+                      <img src={project.img} alt={project.name + ": " + project.alt} />
+                    </div>
                   </div>
                   <div className="o-layout_item project_images_col top">
                     {" "}
@@ -136,10 +135,9 @@ const ProjectPage = () => {
                       className="project_image_wrapper"
                       data-scroll
                       data-scroll-speed="-0.7"
-                      style={{
-                        backgroundImage: "url(" + project.img2 + ")",
-                      }}
-                    ></div>
+                    >
+                      <img src={project.img2} alt={project.name + ": " + project.alt2} />
+                    </div>
                   </div>
                   <div className="c-brand_logo_wrapper_wrapper">
                   <figure className="c-brand_logo_wrapper -top">

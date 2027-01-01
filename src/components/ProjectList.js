@@ -55,13 +55,13 @@ const ProjectList = ({ project }) => {
             <div className="marquee">
               <a href={`/project?id=` + project.id} className="marquee-wrap a-move">
                 <div ref={marqcont} className={"marquee-title " + (isLongTitle ? '' : 'no-marq')}>
-                  <h1 ref={ref} className="_w-title wt1 block_details_title">
+                  <h2 ref={ref} className="_w-title wt1 block_details_title">
                   {nameProj}
-                  </h1>
+                  </h2>
                   {isLongTitle &&
                  Array.from(Array(3), (e, i) => {
-                  return <h1 key={i}  className="_w-title wt1 block_details_title">
-                  {nameProj}</h1>
+                  return <div key={i} aria-hidden="true" className="_w-title wt1 block_details_title">
+                  {nameProj}</div>
                 })
                   }
                 </div>
@@ -90,13 +90,12 @@ const ProjectList = ({ project }) => {
             </div>
 
             <div
-              style={{
-                backgroundImage: "url(" + project.thumb + ")",
-              }}
               className="back"
               data-scroll
               data-scroll-speed="0"
-            ></div>
+            >
+              <img src={project.thumb} alt={project.name + ": " + project.alt} />
+            </div>
           </div>
         </div>
       </section>

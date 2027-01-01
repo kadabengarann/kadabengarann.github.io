@@ -16,7 +16,7 @@ const showDate = (date) =>
     year: "numeric",
   });
 
-const BlogFooter = () => (
+export const BlogFooter = () => (
   <footer className="blog_footer">
     <p>Let’s talk about your next project!</p>
     <a href="mailto:hey@ardhysatrio.com?subject=Hi" className="o-link">

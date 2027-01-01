@@ -786,15 +786,12 @@ button:hover {
   background-color: lightblue;
   width: 80%;
   height: 280px;
-  background-image: url("https://picsum.photos/seed/weed/400");
+  overflow: hidden;
   // transition: opacity .8s cubic-bezier(.25, .46, .45, .94);
   transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-    background-size 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
     scale 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 
   // transition: opacity .8s cubic-bezier(.25, .46, .45, .94); // transition: background-size .8s cubic-bezier(.25, .46, .45, .94);
-  background-size: 160%;
-  background-position: center;
   opacity: 0;
   // transition: opacity .8s cubic-bezier(.25, .46, .45, .94);
 
@@ -804,9 +801,36 @@ button:hover {
 .block_details_inner.is-inview .block_details_photo .back {
   transition-delay: 0.11s;
   // background-image: url('https://homesociete.ca/uploads/2019/06/must-1-1.jpg');
-  background-size: 110%;
   opacity: 100%;
   // transition: opacity .8s cubic-bezier(.25, .46, .45, .94),background-size .8s cubic-bezier(.25, .46, .45, .94);
+}
+
+
+// The project pictures are real images (so image search can find them). "width" does the zoom.
+.back img,
+.project_image_wrapper img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: auto;
+  min-height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  transition: width 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-delay: inherit;
+}
+
+.back img {
+  width: 160%;
+}
+
+.block_details_inner.is-inview .block_details_photo .back img {
+  width: 110%;
+}
+
+.block_details_photo:hover .back img {
+  width: 120%;
 }
 
 .base {
@@ -859,7 +883,6 @@ button:hover {
 }
 
 .block_details_photo:hover .back {
-  background-size: 120%;
   // opacity: 50%;
   // display: none;
   // transform:scale(1.1)!important;

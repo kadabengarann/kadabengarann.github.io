@@ -64,28 +64,24 @@
     top: 50%;
     bottom: 0;
     height: 50vh;
-    background-size: cover;
-    background-position: center;
+    overflow: hidden;
 }
 
 .project_images_col.bottom .project_image_wrapper {
     bottom: 0;
     top: auto;
-    background-size: 150%;
+    img { width: 150%; }
     opacity: 0;
-    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        background-size 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-
+    transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .project_images_col.top .project_image_wrapper {
-    background-size: 210%;
+    img { width: 210%; }
 
     // position: relative;
     top: 0;
     opacity: 0;
     transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-        background-size 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
 }
 
 .c-brand_logo_wrapper_wrapper {
@@ -327,14 +323,14 @@ a.c-brand_logo {
 
 .project_images.is-inview .project_images_col.bottom .project_image_wrapper {
     transition-delay: 0.23s;
-    background-size: 110%;
+    img { width: 110%; }
     opacity: 1;
 }
 
 .project_images.is-inview .project_images_col.top .project_image_wrapper {
     transition-delay: 0.17s;
 
-    background-size: 180%;
+    img { width: 180%; }
     transform: translateY(0);
 
     opacity: 1;
@@ -493,7 +489,7 @@ a.c-brand_logo {
 
     .project_images_col.bottom .project_image_wrapper {
         top: 0;
-        background-size: 117%;
+        img { width: 117%; }
     }
 
     .project_image_wrapper {
@@ -513,11 +509,11 @@ a.c-brand_logo {
         top: auto;
         height: 60vw;
         margin-left: -2.5rem;
-        background-size: 166%;
+        img { width: 166%; }
     }
 
     .project_images.is-inview .project_images_col.top .project_image_wrapper {
-        background-size: 136%;
+        img { width: 136%; }
     }
 
     .project_images .c-brand_logo_wrapper {

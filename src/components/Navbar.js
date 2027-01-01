@@ -7,7 +7,7 @@ const Navbar = () => {
                 <li className="navbar_page"><a className="navbar_pages_link a-move" href="/">Home</a></li>
                 <li className="navbar_page"><a className="navbar_pages_link a-move" href="/projects">Projects</a></li>
                 <li className="navbar_page"><a className="navbar_pages_link a-move" href="/blog">Blog</a></li>
-                <li className="navbar_page"><i className="navbar_pages_link a-move" href="#" disabled style={{ fontStyle: 'normal' }}>Info</i></li>
+                <li className="navbar_page"><a className="navbar_pages_link a-move" href="/about">Info</a></li>
             </ul>
             <ul className="navbar_links hide">
                 <li>
