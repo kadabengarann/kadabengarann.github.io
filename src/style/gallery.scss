@@ -2,7 +2,7 @@
 $floor: 15vh;
 $depth: 34px;
 
-.projects_section.--projects { background: linear-gradient(#fbfbfa, #f1f0ee); }
+.projects_section.--projects { background: #f0eeeb; }
 
 .gallery {
   position: relative;
@@ -35,10 +35,10 @@ $depth: 34px;
 }
 .gallery_floor-plane {
   position: absolute;
-  left: -50vw;
+  left: -200px;
   top: 0;
-  width: 200vw;
-  height: 700px;
+  width: calc(100vw + 400px);
+  height: 480px;
   transform-origin: 50% 0;
   transform: rotateX(90deg);
   will-change: transform;
@@ -62,17 +62,6 @@ $depth: 34px;
   height: calc(var(--h) * 1vh);
   margin-top: calc(var(--y) * 1vh - #{$floor});
 }
-.piece_lamp {
-  position: absolute;
-  left: calc(var(--h) * -0.3vh);
-  top: -24vh;
-  width: calc(var(--h) * var(--ratio) * 1vh + var(--h) * 0.6vh);
-  height: calc(var(--h) * 1vh + 42vh);
-  background: radial-gradient(ellipse 50% 50% at 50% 42%, #fff 0, rgba(255, 255, 255, 0.75) 40%, transparent 100%);
-  opacity: 0;
-  transition: opacity 1.1s ease 0.15s;
-  pointer-events: none;
-}
 .piece_hang {
   position: relative;
   height: 100%;
@@ -82,18 +71,16 @@ $depth: 34px;
 }
 .piece_shadow {
   position: absolute;
-  inset: 3% 2% -1%;
-  filter: blur(20px);
-  background: rgba(40, 34, 28, 0.42);
-  will-change: transform;
+  // A plain box shadow is painted once; a blur filter would be redone on every frame.
+  inset: 12% 10% 10%;
+  background: rgba(40, 34, 28, 0.4);
+  box-shadow: 0 0 36px 30px rgba(40, 34, 28, 0.4);
 }
 .piece_canvas {
   position: absolute;
   inset: 0;
   display: block;
   transform-style: preserve-3d;
-  filter: none;
-  will-change: transform;
 }
 .piece_front,
 .piece_side { position: absolute; display: block; backface-visibility: hidden; }
@@ -103,13 +90,8 @@ $depth: 34px;
   background: #fff;
   transform: translateZ($depth);
   img { position: absolute; max-width: none; object-fit: cover; }
-}
-// Light sliding over the surface as the painting turns.
-.piece_shine {
-  position: absolute;
-  inset: 0 -100%;
-  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.28) 50%, transparent 58%);
-  will-change: transform;
+  // A hairline keeps pale pictures apart from the wall.
+  &::after { content: ""; position: absolute; inset: 0; border: 1px solid rgba(40, 34, 28, 0.14); }
 }
 // The picture wraps around the edges, like a stretched canvas.
 .piece_side {
@@ -142,10 +124,14 @@ $depth: 34px;
 .piece_name { font-size: 1.3rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
 .piece_kind { margin-top: 4px; font-size: 0.8rem; color: #666; }
 .piece_line { margin: 12px 0 14px; font-size: 0.875rem; font-weight: 300; line-height: 1.45; }
-.piece_canvas { opacity: 0; transition: opacity 0.9s ease; }
-.piece_shadow { opacity: 0; transition: opacity 0.9s ease; }
+// Only paintings near the screen exist for the browser; the rest cost nothing.
+.piece:not(.near) { visibility: hidden; }
+.piece.near { .piece_canvas, .piece_shadow { will-change: transform; } }
+.piece_side { display: none; }
+.piece_canvas {
+  &.see-left .--left, &.see-right .--right, &.see-top .--top, &.see-bottom .--bottom { display: block; }
+}
 .piece.lit {
-  .piece_lamp, .piece_canvas, .piece_shadow { opacity: 1; }
   .piece_label { opacity: 1; transform: none; }
 }
 
@@ -167,10 +153,10 @@ $depth: 34px;
     max-width: 560px;
     margin: 0 auto 84px;
   }
-  .piece_lamp { left: -24px; right: -24px; top: -50px; width: auto; height: 130%; }
   .piece_hang { height: auto; width: 100%; }
+  .piece_shadow { inset: 14% 10% 24%; }
   .piece_label { width: auto; max-width: 340px; margin-top: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .piece_lamp, .piece_canvas, .piece_shadow, .piece_label { transition: none; }
+  .piece_label { transition: none; }
 }

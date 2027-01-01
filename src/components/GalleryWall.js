@@ -33,18 +33,34 @@ const GalleryWall = ({ projects }) => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const small = window.matchMedia("(max-width: 1024px)");
     const pieces = [...root.querySelectorAll(".piece")].map((el) => ({
-      el, hang: el.querySelector(".piece_hang"), canvas: el.querySelector(".piece_canvas"), shine: el.querySelector(".piece_shine"),
-      shadow: el.querySelector(".piece_shadow"), rx: 0, ry: 0, lift: 0, seen: "",
+      el, hang: el.querySelector(".piece_hang"), canvas: el.querySelector(".piece_canvas"),
+      shadow: el.querySelector(".piece_shadow"), rx: 0, ry: 0, lift: 0, seen: "", sides: "",
     }));
     const mouse = { x: -9999, y: -9999 };
     let frame, last = null, speed = 0, floorAt = null;
+
+    // Positions on the wall only change with the window size, so measure them once, not every frame.
+    const measure = () => {
+      const wallBox = root.getBoundingClientRect();
+      pieces.forEach((p) => {
+        const b = p.hang.getBoundingClientRect();
+        p.x = b.left - wallBox.left; p.y = b.top - wallBox.top; p.w = b.width; p.h = b.height; p.seen = "";
+      });
+      floorAt = null;
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(root);
+    measure();
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
       const vw = window.innerWidth, vh = window.innerHeight, isSmall = small.matches;
       // Read every position first, then write, so the browser lays the page out only once.
       const wallBox = root.getBoundingClientRect();
-      const boxes = pieces.map((p) => p.hang.getBoundingClientRect());
+      const boxes = pieces.map((p) => {
+        const left = wallBox.left + p.x, top = wallBox.top + p.y;
+        return { left, top, width: p.w, height: p.h, right: left + p.w, bottom: top + p.h };
+      });
       const pos = isSmall ? wallBox.top : wallBox.left;
       speed += ((last === null ? 0 : pos - last) - speed) * 0.12;
       last = pos;
@@ -56,7 +72,9 @@ const GalleryWall = ({ projects }) => {
       }
       pieces.forEach((p, i) => {
         const b = boxes[i];
-        if (b.right < -300 || b.left > vw + 300 || b.bottom < -200 || b.top > vh + 200) return;
+        const near = b.right > -420 && b.left < vw + 120 && b.bottom > -420 && b.top < vh + 120;
+        if (near !== p.near) { p.near = near; p.el.classList.toggle("near", near); }
+        if (!near) return;
         const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
         let ry = 0, rx = 0, lift = 0;
         if (!still.matches) {
@@ -78,13 +96,15 @@ const GalleryWall = ({ projects }) => {
         // One shared viewpoint: every painting is seen from the middle of the screen.
         p.hang.style.perspectiveOrigin = `${vw / 2 - b.left}px ${vh / 2 - b.top}px`;
         p.canvas.style.transform = `translateZ(${p.lift.toFixed(2)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg)`;
-        p.shine.style.transform = `translateX(${(p.ry * -2.2).toFixed(1)}%)`;
+        // Draw only the edges that can be seen from here.
+        const sides = `piece_canvas${cx + p.ry * 30 > vw / 2 ? " see-left" : " see-right"}${cy - p.rx * 30 > vh / 2 ? " see-top" : " see-bottom"}`;
+        if (sides !== p.sides) { p.sides = sides; p.canvas.className = sides; }
         p.shadow.style.transform = `translate3d(${(p.ry * 0.5).toFixed(1)}px,${(22 + p.lift * 0.5).toFixed(1)}px,0) scaleX(${Math.cos((p.ry * Math.PI) / 180).toFixed(3)})`;
       });
     };
     frame = requestAnimationFrame(draw);
 
-    // The lamp above a painting switches on the first time it comes into view.
+    // A label fades in the first time its painting comes into view.
     const lamps = new IntersectionObserver((list) => list.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("lit"); lamps.unobserve(e.target); }
     }), { threshold: 0.2 });
@@ -104,6 +124,7 @@ const GalleryWall = ({ projects }) => {
     return () => {
       cancelAnimationFrame(frame);
       lamps.disconnect();
+      sizes.disconnect();
       window.removeEventListener("pointermove", move);
       document.documentElement.removeEventListener("pointerleave", leave);
       window.removeEventListener("pageshow", back);
@@ -153,7 +174,6 @@ const GalleryWall = ({ projects }) => {
         };
         return (
           <article className="piece" key={project.id} style={look}>
-            <div className="piece_lamp" aria-hidden="true"></div>
             <div className="piece_hang">
               <div className="piece_shadow" aria-hidden="true"></div>
               <a className="piece_canvas" href={url} onClick={enter} aria-label={`View ${project.name}`}>
@@ -165,7 +185,6 @@ const GalleryWall = ({ projects }) => {
                   <img style={cut} src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`}
                     sizes="(max-width: 1024px) 110vw, 80vh" loading={i < 3 ? "eager" : "lazy"}
                     alt={`${project.name}: ${project.alt}`} draggable="false" />
-                  <span className="piece_shine"></span>
                 </span>
               </a>
             </div>
