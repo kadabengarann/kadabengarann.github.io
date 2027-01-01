@@ -2,7 +2,8 @@
 $floor: 15vh;
 $depth: 34px;
 
-.projects_section.--projects { background: #f0eeeb; }
+.projects_section.--projects { background: #f3f2f0; }
+.projects_section.--projects .section-title { z-index: 1; }
 
 .gallery {
   position: relative;
@@ -12,26 +13,38 @@ $depth: 34px;
   padding: 0 9vw 0 5vw;
   gap: 6vw;
 }
-.gallery_floor {
+// A plain colour behind the wall that follows the painting in front of you.
+.gallery_back {
   position: absolute;
   left: -160px;
   right: -220px;
-  bottom: 0;
-  height: $floor;
+  top: 0;
+  height: 100vh;
   overflow: hidden;
-  border-top: 5px solid #fff;
-  box-shadow: 0 -1px 0 #d9d7d3;
-  background: #dedbd6;
 }
-.gallery_floor-view {
+.gallery_view {
   position: absolute;
   left: 160px;
   top: 0;
   width: 100vw;
   height: 100%;
+  will-change: transform;
+}
+.gallery_tint {
+  position: absolute;
+  inset: 0 -30vw;
+  background: #f3f2f0;
+  transition: background-color 0.9s ease;
+}
+// The floor is only drawn lines, so the page stays flat and graphic.
+.gallery_floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: $floor;
+  overflow: hidden;
+  border-top: 1px solid rgba(26, 26, 26, 0.22);
   perspective: 1300px;
   perspective-origin: 50% -35vh;
-  will-change: transform;
 }
 .gallery_floor-plane {
   position: absolute;
@@ -42,14 +55,7 @@ $depth: 34px;
   transform-origin: 50% 0;
   transform: rotateX(90deg);
   will-change: transform;
-  background-color: #e6e3de;
-  background-image: repeating-linear-gradient(90deg, rgba(60, 50, 40, 0.16) 0 2px, transparent 2px 170px);
-}
-.gallery_floor::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(rgba(70, 60, 50, 0.2), transparent 45%);
+  background: repeating-linear-gradient(90deg, rgba(26, 26, 26, 0.17) 0 1.5px, transparent 1.5px 170px);
 }
 
 .piece {
@@ -108,21 +114,19 @@ $depth: 34px;
   &.--bottom::after { background: rgba(30, 26, 22, 0.5); }
 }
 
+// Plain type on the wall, like the rest of the site. No card.
 .piece_label {
   position: relative;
-  width: 232px;
-  padding: 18px 18px 20px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.18), 0 8px 18px rgba(40, 34, 28, 0.1);
+  width: 270px;
   white-space: normal;
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.8s ease 0.45s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.45s;
+  transition: opacity 0.8s ease 0.35s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.35s;
   .o-link { display: inline-block; font-size: 0.875rem; }
 }
-.piece_name { font-size: 1.3rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
-.piece_kind { margin-top: 4px; font-size: 0.8rem; color: #666; }
-.piece_line { margin: 12px 0 14px; font-size: 0.875rem; font-weight: 300; line-height: 1.45; }
+.piece_name { font-size: 2.1rem; font-weight: 400; line-height: 1.12; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.piece_kind { margin-top: 10px; font-size: 0.875rem; color: #555; }
+.piece_line { margin: 18px 0 20px; font-size: 1rem; font-weight: 300; line-height: 1.5; }
 // Only paintings near the screen exist for the browser; the rest cost nothing.
 .piece:not(.near) { visibility: hidden; }
 .piece.near { .piece_front, .piece_side, .piece_shadow { will-change: transform; } }
@@ -145,7 +149,10 @@ $depth: 34px;
 
 @media screen and (max-width: 1024px) {
   .gallery { display: block; height: auto; padding: 0 24px 90px; }
+  .gallery_back { position: fixed; inset: 0; height: auto; }
+  .gallery_view { left: 0; }
   .gallery_floor { display: none; }
+  .piece, .projectsList .footer { z-index: 1; }
   .piece {
     display: block;
     height: auto;

@@ -13,6 +13,12 @@ const CROP = {
   "useful-app-review-classification": [0.03, 0.15, 0.97, 0.81],
   "si-akre": [0.112, 0.246, 0.888, 0.755],
 };
+// Wall colour while a painting is in front of you: a pale shade of its own picture.
+const TINT = {
+  narasource: "#dfeafa", wastecreative: "#dcf1e1", quizpancasila: "#f8e4e6", "story-app": "#e3e6fb",
+  "useful-app-review-classification": "#eeeeee", "si-akre": "#efe7dc", "bookshelf-app": "#dfe0f1",
+  "todo-app": "#dbe6fb", "osom-game": "#e6e1f0",
+};
 const KIND = { internship: "Internship", capstone: "Capstone project", personal: "Personal project", thesis: "Thesis" };
 const DEPTH = 34; // how thick the canvases are; same as $depth in gallery.scss
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
@@ -29,8 +35,10 @@ const GalleryWall = ({ projects }) => {
 
   useEffect(() => {
     const root = wall.current;
-    const floor = root.querySelector(".gallery_floor-view");
+    const floor = root.querySelector(".gallery_view");
     const plane = root.querySelector(".gallery_floor-plane");
+    const tint = root.querySelector(".gallery_tint");
+    let front = -1;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const small = window.matchMedia("(max-width: 1024px)");
     const pieces = [...root.querySelectorAll(".piece")].map((el) => ({
@@ -71,6 +79,15 @@ const GalleryWall = ({ projects }) => {
         floorAt = wallBox.left;
         floor.style.transform = `translate3d(${-wallBox.left}px,0,0)`;
         plane.style.transform = `rotateX(90deg) translateX(${wallBox.left % 170}px)`;
+      }
+      let closest = 0, gap = Infinity;
+      boxes.forEach((b, i) => {
+        const d = isSmall ? Math.abs(b.top + b.height / 2 - vh / 2) : Math.abs(b.left + b.width / 2 - vw / 2);
+        if (d < gap) { gap = d; closest = i; }
+      });
+      if (closest !== front) {
+        front = closest;
+        tint.style.backgroundColor = TINT[pieces[front].el.dataset.id] || "";
       }
       pieces.forEach((p, i) => {
         const b = boxes[i];
@@ -166,8 +183,11 @@ const GalleryWall = ({ projects }) => {
 
   return (
     <div className="gallery" ref={wall}>
-      <div className="gallery_floor" aria-hidden="true">
-        <div className="gallery_floor-view"><div className="gallery_floor-plane"></div></div>
+      <div className="gallery_back" aria-hidden="true">
+        <div className="gallery_view">
+          <div className="gallery_tint"></div>
+          <div className="gallery_floor"><div className="gallery_floor-plane"></div></div>
+        </div>
       </div>
       {projects.map((project, i) => {
         const { h, y } = HANG[i % HANG.length];
@@ -183,7 +203,7 @@ const GalleryWall = ({ projects }) => {
           width: `${100 / (r - l)}%`, height: `${100 / (b - t)}%`,
         };
         return (
-          <article className="piece" key={project.id} style={look}>
+          <article className="piece" key={project.id} data-id={project.id} style={look}>
             <div className="piece_hang">
               <div className="piece_shadow" aria-hidden="true"></div>
               <a className="piece_canvas" href={url} onClick={enter} aria-label={`View ${project.name}`}>
