@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 
 import Footer from "./Footer";
 import "../style/projects.scss";
-import ProjectList from "./ProjectList";
+import DepthCollage from "./DepthCollage";
 
 const projects = require("../projects").default;
 
@@ -43,11 +43,7 @@ const ProjectsPage = () => {
                 </div>
               </div>
             </h1>
-            {projects.map((project, index) => (
-              <div className="itemProj" key={index}>
-                <ProjectList project={project}/>
-              </div>
-            ))}
+            <DepthCollage projects={projects} />
             <a className="anchor" id="contact" data-scroll></a>
           </div>
           <Footer />
