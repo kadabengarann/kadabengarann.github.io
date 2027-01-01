@@ -19,7 +19,10 @@ const Home = () => {
             <span>Ardhy</span> Satrio
           </h1>
           <div className="home_keyvisual" data-scroll data-scroll-speed="-2">
-            <img src={require("../img/bg-jumbo-4.webp")} alt="" />
+            <picture>
+              <source media="(max-width: 600px) and (orientation: portrait)" srcSet={require("../img/small/bg-jumbo-4-phone.webp")} />
+              <img src={require("../img/bg-jumbo-4.webp")} alt="" fetchpriority="high" />
+            </picture>
           </div>
         </div>
       </section>

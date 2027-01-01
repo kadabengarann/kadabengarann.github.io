@@ -126,7 +126,7 @@ const ProjectPage = () => {
                     <div
                       className="project_image_wrapper"
                     >
-                      <img src={project.img} alt={project.name + ": " + project.alt} />
+                      <img src={project.img} srcSet={`${project.imgSmall} 720w, ${project.img} 1200w`} sizes="(max-width: 1024px) 60vw, 600px" alt={project.name + ": " + project.alt} />
                     </div>
                   </div>
                   <div className="o-layout_item project_images_col top">
@@ -136,7 +136,7 @@ const ProjectPage = () => {
                       data-scroll
                       data-scroll-speed="-0.7"
                     >
-                      <img src={project.img2} alt={project.name + ": " + project.alt2} />
+                      <img src={project.img2} srcSet={`${project.img2Small} 720w, ${project.img2} 1080w`} sizes="(max-width: 1024px) 60vw, 600px" fetchpriority="high" alt={project.name + ": " + project.alt2} />
                     </div>
                   </div>
                   <div className="c-brand_logo_wrapper_wrapper">
@@ -161,23 +161,23 @@ const ProjectPage = () => {
                      {descFromJSON && htmlFrom(descFromJSON)}
                      </p>
                   <div>
-                    <h4 className="project_role_title">
+                    <h2 className="project_role_title">
                       Role
-                    </h4>
+                    </h2>
                     <p className="project_role_text">
                       {project.role}
                     </p>
-                     <h4 className="project_place_title">
+                     <h2 className="project_place_title">
                       {project.type =="personal" ?("Type"):("At")}
-                    </h4>
+                    </h2>
                     <p className="project_place_text">
                       {project.type =="personal" ?("Personal Project"):(project.place)}
                     </p>
                     {project.repo && (
                       <div>
-                        <h4 className="project_role_title">
+                        <h2 className="project_role_title">
                           Repository
-                        </h4>
+                        </h2>
                         <a className="project_repo_text"
                           href={project.repo}
                           target="_blank">
@@ -187,9 +187,9 @@ const ProjectPage = () => {
                     )}
                     {project.paper && (
                       <div style={{ marginTop: "18px" }}>
-                        <h4 className="project_role_title">
+                        <h2 className="project_role_title">
                           Published paper
-                        </h4>
+                        </h2>
                         <a className="project_repo_text"
                           href={project.paper.url}
                           target="_blank">
@@ -199,9 +199,9 @@ const ProjectPage = () => {
                     )}
                   </div>
                   <div>
-                    <h3 className="project_content_title">
+                    <h2 className="project_content_title">
                       Tech stack used in this project
-                    </h3>
+                    </h2>
                     <p className="project_content_text">
                       In this project, I employed the following technologies:
                     </p>
@@ -220,6 +220,7 @@ const ProjectPage = () => {
                 <div className="other-works-container">
                 <a
                   href={`/project?id=` + prev.id}
+                  aria-label={`Previous project: ${prev.name}`}
                   className="cta a-move"
                 >
                   <div className="previous">
@@ -235,7 +236,7 @@ const ProjectPage = () => {
                   </div>
                 </a>
                 <a href={`/projects`} className="all-works cta o-link a-move">Back to all projects</a>
-<a href={`/project?id=` + next.id} className="cta a-move">
+<a href={`/project?id=` + next.id} aria-label={`Next project: ${next.name}`} className="cta a-move">
             <div className="next">
               <div className="next-content">
                 <span>Next Project:</span>

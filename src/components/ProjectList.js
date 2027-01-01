@@ -94,7 +94,7 @@ const ProjectList = ({ project }) => {
               data-scroll
               data-scroll-speed="0"
             >
-              <img src={project.thumb} alt={project.name + ": " + project.alt} />
+              <img src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`} sizes="(max-width: 1024px) 90vw, 700px" loading="lazy" alt={project.name + ": " + project.alt} />
             </div>
           </div>
         </div>

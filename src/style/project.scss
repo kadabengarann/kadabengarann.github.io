@@ -205,18 +205,27 @@ a.c-brand_logo {
 }
 
 .project_role_text {
-    color: #aaa;
+    color: #757575;
     font-size: .875rem;
     margin-top: .3em;
     margin-bottom: 1.2em;
 }
 
 .project_repo_text {
-    color: #aaa;
+    color: #757575;
     font-size: .875rem;
     margin-top: .3em;
     margin-bottom: 1.2em;
     text-decoration: underline;
+}
+
+.project_content_title {
+    font-size: 1.17em;
+}
+
+.project_role_title,
+.project_place_title {
+    font-size: 1em;
 }
 
 .project_content_title,
@@ -229,7 +238,7 @@ a.c-brand_logo {
 .project_content_text,
 .project_role_text,
 .project_place_text {
-    color: #aaa;
+    color: #757575;
     font-size: .875rem;
     margin-top: .3em;
     margin-bottom: 1.2em;
@@ -247,7 +256,7 @@ a.c-brand_logo {
 .project_content_tech-stack {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    color: #aaa;
+    color: #757575;
     font-size: .875rem;
     gap: 1rem;
     width: 90%;

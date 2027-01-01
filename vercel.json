@@ -63,7 +63,7 @@
   ],
   "headers": [
     {
-      "source": "/(.*)\\.([0-9a-f]{8})\\.(css|js|png|jpg|webp|pdf)",
+      "source": "/(.*)\\.([0-9a-f]{8})\\.(css|js|png|jpg|webp|pdf|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
