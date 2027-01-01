@@ -19,7 +19,7 @@ const about = `
 </ul>
 
 <h2>Find me</h2>
-<p><a href="https://github.com/kadabengarann">GitHub</a>, <a href="https://www.linkedin.com/in/ardhysatrio/">LinkedIn</a> and <a href="https://huggingface.co/kadabengaran">Hugging Face</a>, or see <a href="/projects">all my projects</a>.</p>
+<p><a href="https://github.com/kadabengarann">GitHub</a>, <a href="https://www.linkedin.com/in/ardhysatrio/">LinkedIn</a>, <a href="https://scholar.google.com/citations?user=DIapnlIAAAAJ">Google Scholar</a> and <a href="https://huggingface.co/kadabengaran">Hugging Face</a>, or see <a href="/projects">all my projects</a>.</p>
 
 <div lang="id">
 <h2>Tentang saya</h2>

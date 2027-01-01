@@ -40,6 +40,7 @@ const person = {
     "https://github.com/kadabengarann",
     "https://huggingface.co/kadabengaran",
     "https://www.linkedin.com/in/ardhysatrio/",
+    "https://scholar.google.com/citations?user=DIapnlIAAAAJ",
     "https://www.instagram.com/ardhy.satrio/",
     "https://x.com/kadabengarannn",
   ],
