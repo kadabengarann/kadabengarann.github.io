@@ -49,15 +49,15 @@
   content: "";
   position: absolute;
   inset: -1px;
-  background: linear-gradient(to top, var(--fade) 0, var(--fade) 20%, transparent 46%);
+  background: linear-gradient(to top, var(--fade) 0, var(--fade) calc(var(--reach) * 0.43), transparent var(--reach));
 }
-.spread.--b .spread_frame::after { background: linear-gradient(to bottom, var(--fade) 0, var(--fade) 16%, transparent 42%); }
+.spread.--b .spread_frame::after { background: linear-gradient(to bottom, var(--fade) 0, var(--fade) calc(var(--reach) * 0.56), transparent var(--reach)); }
 .spread_ink {
   position: absolute;
   z-index: 1;
   left: 0;
   top: 0;
-  color: var(--ink);
+  color: #fff;
 }
 .spread_small {
   width: calc(var(--u) * 27);
@@ -112,7 +112,7 @@
   @include at(tone, "var(--w) - 14", 30);
   .spread_tone { width: calc(var(--u) * 44); height: calc(var(--u) * 62); }
   @include at(frame, "20", 32);
-  @include at(title, "var(--w) * 0.4 + 20", "28.5");
+  @include at(title, "var(--w) * 0.4 + 20", "31.5");
   @include at(small, "4", 9);
   @include at(text, "var(--w) + 26", 50);
   @include at(badge, "var(--w) + 12", 78);
@@ -157,7 +157,7 @@
   .spread_title, .spread_ink { font-size: calc(min(var(--type), 11) * var(--u)); }
 }
 @media screen and (max-width: 1024px) {
-  .spread.--b .spread_frame::after { background: linear-gradient(to top, var(--fade) 0, var(--fade) 20%, transparent 46%); }
+  .spread.--b .spread_frame::after { background: linear-gradient(to top, var(--fade) 0, var(--fade) calc(var(--reach) * 0.43), transparent var(--reach)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spread_text { transition: none; }
