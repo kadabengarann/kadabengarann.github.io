@@ -3,7 +3,7 @@ import "../style/collage.scss";
 
 // Per project: the part of the picture to show (left, top, right, bottom, 0 to 1),
 // and the flat colour behind it. "fade" is the deep colour the picture melts into behind the name.
-// "reach" is how far up it goes: short when the picture already has a plain edge there.
+// It is only as tall as the name itself (see collage.scss), so most of the picture stays clean.
 // One rule for every name: black outside the picture, white inside it.
 const LOOK = {
   narasource: { cut: [0.124, 0.243, 0.884, 0.757], tone: "#cfe0fb", fade: "#1c5fd1" },
@@ -12,9 +12,9 @@ const LOOK = {
   "story-app": { tone: "#ccd3fa", fade: "#4453b8" },
   "useful-app-review-classification": { cut: [0.03, 0.15, 0.97, 0.81], tone: "#e4e4e2", fade: "#2a2fb0" },
   "si-akre": { cut: [0.112, 0.246, 0.888, 0.755], tone: "#ead8bd", fade: "#333333" },
-  "bookshelf-app": { tone: "#9fd6da", fade: "#3b407f", reach: "23%" },
-  "todo-app": { tone: "#d5cdec", fade: "#3559b0", reach: "42%" },
-  "osom-game": { tone: "#ecd6ca", fade: "#3b4a82", reach: "23%" },
+  "bookshelf-app": { tone: "#9fd6da", fade: "#3b407f" },
+  "todo-app": { tone: "#d5cdec", fade: "#3559b0" },
+  "osom-game": { tone: "#ecd6ca", fade: "#3b4a82" },
 };
 // How far each layer stands in front of (+) or behind (-) the picture. Further apart = more depth.
 const DEPTH = { tone: -0.16, title: 0.07, small: 0.17, badge: 0.27 };
@@ -138,14 +138,14 @@ const DepthCollage = ({ projects }) => {
   return (
     <div className="collage" ref={wall}>
       {projects.map((project, i) => {
-        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone, fade, reach = "46%" } = LOOK[project.id] || { tone: "#e4e4e2" };
+        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone, fade } = LOOK[project.id] || { tone: "#e4e4e2" };
         const ratio = ((r - l) * 1120) / ((b - t) * 950);
         const url = `/project?id=${project.id}`;
         const name = project.shortName || project.name;
         const h = ratio > 1.4 ? 47 : i % 3 === 2 ? 50 : 54;
         // In the first composition the title must end before the small picture on its right.
         const type = Math.min(14, 190 / name.length, i % 3 ? 99 : (h * ratio * 1.5) / name.length);
-        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--fade": fade, "--reach": reach, "--type": type };
+        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--fade": `${fade}eb`, "--fade-end": `${fade}c4`, "--type": type };
         const cut = {
           left: `${(-l / (r - l)) * 100}%`, top: `${(-t / (b - t)) * 100}%`,
           width: `${100 / (r - l)}%`, height: `${100 / (b - t)}%`,

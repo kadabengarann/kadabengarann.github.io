@@ -45,13 +45,14 @@
   img { position: absolute; max-width: none; object-fit: cover; }
 }
 // Behind the name the picture melts into one calm colour, so the letters stay easy to read.
+// --name is the height of the letters; the colour ends just past them.
 .spread_frame::after {
+  --name: var(--type);
   content: "";
   position: absolute;
   inset: -1px;
-  background: linear-gradient(to top, var(--fade) 0, var(--fade) calc(var(--reach) * 0.43), transparent var(--reach));
-}
-.spread.--b .spread_frame::after { background: linear-gradient(to bottom, var(--fade) 0, var(--fade) calc(var(--reach) * 0.56), transparent var(--reach)); }
+  background: linear-gradient(to top, var(--fade) 0, var(--fade-end) calc(var(--name) * var(--u) * 0.98), transparent calc(var(--name) * var(--u) * 1.4)); }
+.spread.--b .spread_frame::after { background: linear-gradient(to bottom, var(--fade) 0, var(--fade-end) calc(var(--name) * var(--u) * 0.98), transparent calc(var(--name) * var(--u) * 1.4)); }
 .spread_ink {
   position: absolute;
   z-index: 1;
@@ -154,10 +155,11 @@
     .spread_badge { left: calc(var(--u) * 78); top: calc(var(--u) * 1); width: 72px; height: 72px; min-width: 0; min-height: 0; }
   }
   .spread.--b .spread_tone { left: calc(var(--u) * 48); }
+  .spread_frame::after { --name: min(var(--type), 11); }
   .spread_title, .spread_ink { font-size: calc(min(var(--type), 11) * var(--u)); }
 }
 @media screen and (max-width: 1024px) {
-  .spread.--b .spread_frame::after { background: linear-gradient(to top, var(--fade) 0, var(--fade) calc(var(--reach) * 0.43), transparent var(--reach)); }
+  .spread.--b .spread_frame::after { background: linear-gradient(to top, var(--fade) 0, var(--fade-end) calc(var(--name) * var(--u) * 0.98), transparent calc(var(--name) * var(--u) * 1.4)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spread_text { transition: none; }
