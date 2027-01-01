@@ -103,7 +103,7 @@ const projects = [
       date: "2023-12-08",
       authors: ["Andreyan Rizky Baskara", "Muhammad Ardhy Satrio Jati", "Mutia Maulida", "Yuslena Sari", "Nurul Fathanah Mustamin", "Eka Setya Wijaya"],
     },
-    tech: []
+    tech: ["pytorch","transformers","streamlit"]
   },
   {
     id: "si-akre",
