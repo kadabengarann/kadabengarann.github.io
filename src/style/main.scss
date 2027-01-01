@@ -309,6 +309,12 @@ main {
   // background-image: url('../img/bg-jumbo-2.jpg');
 }
 
+// The smooth scroll moves the sections with a transform. Having one from the start keeps the page from being
+// laid out again when it takes over.
+@media screen and (min-width: 1025px) {
+  [data-scroll-section] { transform: translate3d(0, 0, 0); }
+}
+
 section {
   height: 100vh;
   // width: 200vw;

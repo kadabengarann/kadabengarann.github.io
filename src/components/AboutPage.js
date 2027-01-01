@@ -11,7 +11,12 @@ const AboutPage = () => (
   <div className="blog">
     <div className="cover -about" aria-hidden="true">
       <span className="cover_frame">
-        <img src={require("../img/bg-jumbo-4.webp")} alt="" />
+        <img
+          src={require("../img/small/bg-jumbo-4-wide.webp")}
+          srcSet={`${require("../img/small/bg-jumbo-4-wide-phone.webp")} 720w, ${require("../img/small/bg-jumbo-4-wide.webp")} 1280w`}
+          sizes="(max-width: 768px) 92vw, 680px"
+          alt=""
+        />
         <span className="cover_ink">Hi, I'm Ardi.</span>
       </span>
     </div>

@@ -1,10 +1,11 @@
 // Blog posts, newest first. "body" is HTML; put pictures in ./img/blog and use require() for them.
-// "cover" is the picture on the blog page. Optional: "searchTitle" and "searchDesc" are the texts for search engines, "projects" lists project ids to link below the post.
+// "updated" is the day the text last changed. "cover" is the picture on the blog page. Optional: "searchTitle" and "searchDesc" are the texts for search engines, "projects" lists project ids to link below the post.
 const posts = [
   {
     id: "life-after-bangkit",
     title: "Life After Bangkit",
     date: "2023-05-25",
+    updated: "2026-12-28",
     cover: require("./img/blog/life-after-bangkit-1.webp"),
     summary: "How Bangkit Academy shaped my path as an Android developer.",
     searchTitle: "Life After Bangkit Academy: Becoming an Android Developer",

@@ -1,6 +1,7 @@
 // Runs after "parcel build". Writes one HTML file per page with its own title, description and share tags,
 // plus robots.txt and sitemap.xml. Texts come from src/projects.js and src/posts.js. vercel.json maps the URLs.
 const fs = require("fs");
+const crypto = require("crypto");
 const path = require("path");
 
 const SITE = "https://ardhysatrio.com";
@@ -23,6 +24,21 @@ const plain = (html) =>
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const short = (s, n = 155) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
 const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;
+
+// When the content of the pages last really changed, for sitemap.xml. Raise it by hand with the content; not on every build.
+const UPDATED = "2027-01-01";
+
+// The published address of a file from src: the build adds a code to its name, so look it up by content.
+const sum = (file) => crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex");
+const built = Object.fromEntries(fs.readdirSync(dist).filter((f) => /\.(webp|pdf)$/.test(f)).map((f) => [sum(path.join(dist, f)), "/" + f]));
+const asset = (file) => {
+  const url = built[sum(path.join(root, "src", file))];
+  if (!url) throw new Error("seo.js: not in the build: " + file);
+  return url;
+};
+// The same picture files, chosen the same way, as the page itself uses: nothing is downloaded twice.
+const pictures = (p) =>
+  `<p><img src="${asset(p.thumb)}" srcset="${asset(p.thumbSmall)} 720w, ${asset(p.thumb)} 1200w" sizes="(max-width: 1024px) 110vw, 90vh" alt="${esc(p.name + ": " + p.alt)}"><img src="${asset(p.img2Small)}" alt="${esc(p.name + ": " + p.alt2)}"></p>`;
 
 const person = {
   "@type": "Person",
@@ -65,7 +81,7 @@ const pages = [
       { "@type": "ProfilePage", url: SITE + "/", mainEntity: { "@id": person["@id"] } },
       person,
     ],
-    text: `<h1>${NAME}</h1><p>My friends call me Ardi. Web and Mobile Developer based in Indonesia who loves to craft attractive experiences for applications &amp; solving problems creatively with a slight addiction to coffee and music.</p><p>${link("/about", "More about me")}</p><h2>Projects</h2><ul>${projectList}</ul><p>${link("https://github.com/kadabengarann", "GitHub")} ${link("https://www.linkedin.com/in/ardhysatrio/", "LinkedIn")} ${link("mailto:hey@ardhysatrio.com", "hey@ardhysatrio.com")}</p>`,
+    text: `<h1>${NAME}</h1><p>My friends call me Ardi. Web and Mobile Developer based in Indonesia who loves to craft attractive experiences for applications &amp; solving problems creatively with a slight addiction to coffee and music.</p><p>${link("/about", "More about me")} ${link(asset("pdf/Resume-Ardhy-Satrio.pdf"), "Resume (PDF)")}</p><h2>Projects</h2><ul>${projectList}</ul><p>${link("https://github.com/kadabengarann", "GitHub")} ${link("https://www.linkedin.com/in/ardhysatrio/", "LinkedIn")} ${link("mailto:hey@ardhysatrio.com", "hey@ardhysatrio.com")}</p>`,
   },
   {
     file: "about.html",
@@ -124,7 +140,7 @@ const pages = [
     ],
     text: `<h1>${esc(p.name)}</h1><p>${esc(p.searchDesc || "")}</p><p>${esc(p.role)}${p.place ? ", " + esc(p.place) : ""}</p><p>${esc(plain(p.desc))}</p>${
       p.tech.length ? `<p>Tech stack: ${esc(p.tech.map((t) => techNames[t] || t).join(", "))}</p>` : ""
-    }${p.paper ? `<p>Published paper: ${link(p.paper.url, p.paper.title)}, ${esc(p.paper.venue)}, IEEE. Authors: ${esc(p.paper.authors.join(", "))}.</p>` : ""}<p>${p.repo ? link(p.repo, "Code on GitHub") : ""} ${p.demo && p.demo !== "#" && p.demo !== p.repo ? link(p.demo, "Demo or download") : ""} ${link("/projects", "All projects")}</p>`,
+    }${p.paper ? `<p>Published paper: ${link(p.paper.url, p.paper.title)}, ${esc(p.paper.venue)}, IEEE. Authors: ${esc(p.paper.authors.join(", "))}.</p>` : ""}<p>${p.repo ? link(p.repo, "Code on GitHub") : ""} ${p.demo && p.demo !== "#" && p.demo !== p.repo ? link(p.demo, "Demo or download") : ""} ${link("/projects", "All projects")}</p>${pictures(p)}`,
   })),
   ...posts.map((p) => ({
     file: `post-${p.id}.html`,
@@ -133,13 +149,13 @@ const pages = [
     description: p.searchDesc || short(p.summary),
     image: { name: p.id, alt: p.title },
     type: "article",
-    date: p.date,
+    updated: p.updated || p.date,
     data: [
-      { "@type": "BlogPosting", headline: p.title, description: p.searchDesc || p.summary, image: `${SITE}/share-${p.id}.jpg`, datePublished: p.date + "T00:00:00+08:00", url: `${SITE}/post?id=${p.id}`, author: { "@id": person["@id"] } },
+      { "@type": "BlogPosting", headline: p.title, description: p.searchDesc || p.summary, image: `${SITE}/share-${p.id}.jpg`, datePublished: p.date + "T00:00:00+08:00", dateModified: (p.updated || p.date) + "T00:00:00+08:00", url: `${SITE}/post?id=${p.id}`, author: { "@id": person["@id"] } },
       person,
       trail(["Blog", "/blog"], [p.title, "/post?id=" + p.id]),
     ],
-    text: `<h1>${esc(p.title)}</h1><p>${p.date}</p>${p.body.replace(/<img\b[^>]*>/g, "")}${(p.projects || []).map((id) => `<p>${link("/project?id=" + id, projects.find((x) => x.id === id).name)}</p>`).join("")}<p>${link("/blog", "All posts")}</p>`,
+    text: `<h1>${esc(p.title)}</h1><p>${p.date}</p>${p.body.replace(/<img\b([^>]*?)src="([^"]+)"/g, (all, rest, src) => `<img loading="lazy"${rest}src="${asset(src)}"`)}${(p.projects || []).map((id) => `<p>${link("/project?id=" + id, projects.find((x) => x.id === id).name)}</p>`).join("")}<p>${link("/blog", "All posts")}</p>`,
   })),
 ];
 
@@ -196,7 +212,7 @@ fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSite
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    pages.map((p) => `  <url><loc>${esc(SITE + p.url)}</loc>${p.date ? `<lastmod>${p.date}</lastmod>` : ""}</url>`).join("\n") +
+    pages.map((p) => `  <url><loc>${esc(SITE + p.url)}</loc><lastmod>${p.updated || UPDATED}</lastmod></url>`).join("\n") +
     `\n</urlset>\n`
 );
 console.log(`seo.js: ${pages.length} pages, robots.txt and sitemap.xml written`);
