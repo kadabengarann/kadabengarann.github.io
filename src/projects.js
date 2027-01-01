@@ -1,4 +1,4 @@
-const projects = [
+const allProjects = [
   {
     id: "narasource",
     searchTitle: "Narasource: Find Interviewees on Android",
@@ -162,6 +162,7 @@ const projects = [
   },
   {
     id: "joki-ku",
+    hidden: true,
     searchTitle: "Joki-ku: HTML, CSS and JS Landing Page",
     searchDesc: "Joki-ku is a landing page built with HTML, CSS and JavaScript by Ardhy Satrio, front-end web developer. Live demo available.",
     name: "Joki-ku's landing page",
@@ -197,4 +198,6 @@ const projects = [
     tech: ["html","css","javascript","github"],
   },
 ];
+// Projects marked hidden stay in this file but are not shown anywhere on the site.
+const projects = allProjects.filter((project) => !project.hidden);
 export default projects;
