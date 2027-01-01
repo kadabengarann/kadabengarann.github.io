@@ -69,10 +69,10 @@ const pages = [
   {
     file: "about.html",
     url: "/about",
-    title: `About ${NAME} | Android and Web Developer`,
+    title: `Hi, I'm Ardi | ${NAME}, Android and Web Developer`,
     description: `${NAME} (Muhammad Ardhy Satrio Jati, kadabengaran) is an Android and web developer from South Kalimantan, Indonesia. ULM graduate and Bangkit mentor.`,
-    data: [{ "@type": "AboutPage", url: SITE + "/about", mainEntity: { "@id": person["@id"] } }, person, trail(["About", "/about"])],
-    text: `<h1>About ${NAME}</h1>${about}`,
+    data: [{ "@type": "AboutPage", url: SITE + "/about", mainEntity: { "@id": person["@id"] } }, person, trail(["Info", "/about"])],
+    text: `<h1>Hi, I'm Ardi.</h1>${about}`,
   },
   {
     file: "projects.html",

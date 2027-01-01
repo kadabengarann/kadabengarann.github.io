@@ -1,6 +1,6 @@
 // The Info page. HTML; scripts/seo.js uses the same text for search engines.
 const about = `
-<p>Hi, I'm Muhammad Ardhy Satrio Jati. Most people know me as Ardhy Satrio, and my friends call me Ardi. I'm a web and mobile developer from South Kalimantan, Indonesia. Online I go by kadabengaran.</p>
+<p>My full name is Muhammad Ardhy Satrio Jati, but most people know me as Ardhy Satrio. I'm a web and mobile developer from South Kalimantan, Indonesia. Online I go by kadabengaran.</p>
 
 <h2>What I build</h2>
 <p><strong>Android apps</strong> with Kotlin, like <a href="/project?id=narasource">Narasource</a>, an app for finding and meeting interviewees, and <a href="/project?id=wastecreative">WasteCreative</a>, which detects household waste and suggests crafts to make from it.</p>

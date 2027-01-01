@@ -9,7 +9,7 @@ const about = require("../about").default;
 
 const AboutPage = () => (
   <div className="blog">
-    <h1 className="post_title">About Ardhy Satrio</h1>
+    <h1 className="post_title">Hi, I'm Ardi.</h1>
     <div className="post_body about_body">{parse(DOMPurify.sanitize(about))}</div>
     <BlogFooter />
   </div>
