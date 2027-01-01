@@ -185,6 +185,18 @@ const ProjectPage = () => {
                         </a>
                       </div>
                     )}
+                    {project.paper && (
+                      <div style={{ marginTop: "18px" }}>
+                        <h4 className="project_role_title">
+                          Published paper
+                        </h4>
+                        <a className="project_repo_text"
+                          href={project.paper.url}
+                          target="_blank">
+                          {project.paper.title}
+                        </a>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <h3 className="project_content_title">

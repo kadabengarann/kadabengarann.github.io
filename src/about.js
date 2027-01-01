@@ -5,10 +5,11 @@ const about = `
 <h2>What I build</h2>
 <p><strong>Android apps</strong> with Kotlin, like <a href="/project?id=narasource">Narasource</a>, an app for finding and meeting interviewees, and <a href="/project?id=wastecreative">WasteCreative</a>, which detects household waste and suggests crafts to make from it.</p>
 <p><strong>Web apps</strong> with JavaScript, React and Laravel, like <a href="/project?id=quizpancasila">QuizPancasila</a> and <a href="/project?id=si-akre">SI-Akre</a>.</p>
-<p><strong>Machine learning</strong>: for my thesis I trained an IndoBERT-BiLSTM model that <a href="/project?id=useful-app-review-classification">sorts app reviews into useful or not useful</a>.</p>
+<p><strong>Machine learning</strong>: for my thesis I trained an IndoBERT-BiLSTM model that <a href="/project?id=useful-app-review-classification">sorts app reviews into useful or not useful</a>. It became <a href="https://ieeexplore.ieee.org/document/10381946/">a paper on IEEE Xplore</a>.</p>
 
 <h2>Background</h2>
 <ul>
+<li>Co-author of an IEEE conference paper, ICIC 2023</li>
 <li>Bachelor's degree in Information Technology, Universitas Lambung Mangkurat (ULM)</li>
 <li>Mobile Development Mentor at Bangkit Academy, 2023</li>
 <li>Android Developer Intern at PT Media Kreasi Abadi, 2022</li>

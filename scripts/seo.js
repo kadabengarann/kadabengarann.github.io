@@ -64,7 +64,7 @@ const pages = [
       { "@type": "ProfilePage", url: SITE + "/", mainEntity: { "@id": person["@id"] } },
       person,
     ],
-    text: `<h1>${NAME}</h1><p>My friends call me Ardi. Web and Mobile Developer based in Indonesia who loves to craft attractive experiences for applications &amp; solving problems creatively with a slight addiction to coffee and music.</p><p>${link("/about", "About " + NAME)}</p><h2>Projects</h2><ul>${projectList}</ul><p>${link("https://github.com/kadabengarann", "GitHub")} ${link("https://www.linkedin.com/in/ardhysatrio/", "LinkedIn")} ${link("mailto:hey@ardhysatrio.com", "hey@ardhysatrio.com")}</p>`,
+    text: `<h1>${NAME}</h1><p>My friends call me Ardi. Web and Mobile Developer based in Indonesia who loves to craft attractive experiences for applications &amp; solving problems creatively with a slight addiction to coffee and music.</p><p>${link("/about", "More about me")}</p><h2>Projects</h2><ul>${projectList}</ul><p>${link("https://github.com/kadabengarann", "GitHub")} ${link("https://www.linkedin.com/in/ardhysatrio/", "LinkedIn")} ${link("mailto:hey@ardhysatrio.com", "hey@ardhysatrio.com")}</p>`,
   },
   {
     file: "about.html",
@@ -106,12 +106,24 @@ const pages = [
         author: { "@id": person["@id"] },
         ...(p.repo && { codeRepository: p.repo }),
       },
+      ...(p.paper
+        ? [{
+            "@type": "ScholarlyArticle",
+            headline: p.paper.title,
+            url: p.paper.url,
+            sameAs: "https://doi.org/" + p.paper.doi,
+            datePublished: p.paper.date,
+            isPartOf: { "@type": "PublicationIssue", name: p.paper.venue },
+            publisher: { "@type": "Organization", name: "IEEE" },
+            author: p.paper.authors.map((name) => (name === person.alternateName ? { "@id": person["@id"] } : { "@type": "Person", name })),
+          }]
+        : []),
       person,
       trail(["Projects", "/projects"], [p.name, "/project?id=" + p.id]),
     ],
     text: `<h1>${esc(p.name)}</h1><p>${esc(p.searchDesc || "")}</p><p>${esc(p.role)}${p.place ? ", " + esc(p.place) : ""}</p><p>${esc(plain(p.desc))}</p>${
       p.tech.length ? `<p>Tech stack: ${esc(p.tech.map((t) => techNames[t] || t).join(", "))}</p>` : ""
-    }<p>${p.repo ? link(p.repo, "Code on GitHub") : ""} ${p.demo && p.demo !== "#" && p.demo !== p.repo ? link(p.demo, "Demo or download") : ""} ${link("/projects", "All projects")}</p>`,
+    }${p.paper ? `<p>Published paper: ${link(p.paper.url, p.paper.title)}, ${esc(p.paper.venue)}, IEEE. Authors: ${esc(p.paper.authors.join(", "))}.</p>` : ""}<p>${p.repo ? link(p.repo, "Code on GitHub") : ""} ${p.demo && p.demo !== "#" && p.demo !== p.repo ? link(p.demo, "Demo or download") : ""} ${link("/projects", "All projects")}</p>`,
   })),
   ...posts.map((p) => ({
     file: `post-${p.id}.html`,

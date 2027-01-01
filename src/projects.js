@@ -80,7 +80,7 @@ const projects = [
   {
     id: "useful-app-review-classification",
     searchTitle: "App Review Classification: IndoBERT-BiLSTM",
-    searchDesc: "Undergraduate thesis project: an IndoBERT-BiLSTM model that sorts app reviews into useful or not useful with 95.49% accuracy. Code available.",
+    searchDesc: "Undergraduate thesis project: an IndoBERT-BiLSTM model that sorts app reviews into useful or not useful with 95.49% accuracy. Published on IEEE Xplore.",
     name: "Useful App Review Classification",
     shortName: "Review Classification",
     role: "Researcher",
@@ -95,6 +95,14 @@ const projects = [
     img2: require("./img/urefclas2.webp"), 
     demo: "https://huggingface.co/spaces/kadabengaran/useful-review-classification",
     repo: "https://github.com/kadabengarann/useful-review-classification",
+    paper: {
+      title: "Classification of User Reviews for Software Maintenance in Indonesian Language Using IndoBERT-BiLSTM (Case Study: MyPertamina)",
+      url: "https://ieeexplore.ieee.org/document/10381946/",
+      venue: "2023 Eighth International Conference on Informatics and Computing (ICIC)",
+      doi: "10.1109/ICIC60109.2023.10381946",
+      date: "2023-12-08",
+      authors: ["Andreyan Rizky Baskara", "Muhammad Ardhy Satrio Jati", "Mutia Maulida", "Yuslena Sari", "Nurul Fathanah Mustamin", "Eka Setya Wijaya"],
+    },
     tech: []
   },
   {
