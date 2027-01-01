@@ -21,11 +21,15 @@
 .spread_text,
 .spread_badge { position: absolute; }
 .spread.near {
-  .spread_tone, .spread_title, .spread_small, .spread_badge, .spread_frame, .spread_frame img { will-change: transform; }
+  .spread_tone, .spread_title, .spread_small, .spread_badge, .spread_frame, .spread_frame img, .spread_ink { will-change: transform; }
 }
 
 .spread_tone { background: var(--tone); }
-.spread_title {
+.spread_small,
+.spread_text,
+.spread_badge { z-index: 2; }
+.spread_title,
+.spread_ink {
   font-size: calc(var(--type) * var(--u));
   font-weight: 500;
   line-height: 1;
@@ -39,6 +43,21 @@
   overflow: hidden;
   background: #fff;
   img { position: absolute; max-width: none; object-fit: cover; }
+}
+// Behind the name the picture melts into one calm colour, so the letters stay easy to read.
+.spread_frame::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(to top, var(--fade) 0, var(--fade) 20%, transparent 46%);
+}
+.spread.--b .spread_frame::after { background: linear-gradient(to bottom, var(--fade) 0, var(--fade) 16%, transparent 42%); }
+.spread_ink {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  color: var(--ink);
 }
 .spread_small {
   width: calc(var(--u) * 27);
@@ -83,7 +102,7 @@
   @include at(tone, "6", 8);
   .spread_tone { width: calc(var(--u) * 46); height: calc(var(--u) * 62); }
   @include at(frame, "16", 17);
-  @include at(title, "6", "var(--h) + 18");
+  @include at(title, "7", "var(--h) + 17 - var(--type) * 0.98");
   @include at(small, "var(--w) + 5", 56);
   @include at(text, "var(--w) + 22", 29);
   @include at(badge, "var(--w) + 9", 11);
@@ -93,7 +112,7 @@
   @include at(tone, "var(--w) - 14", 30);
   .spread_tone { width: calc(var(--u) * 44); height: calc(var(--u) * 62); }
   @include at(frame, "20", 32);
-  @include at(title, "var(--w) * 0.3 + 20", "29 - var(--type)");
+  @include at(title, "var(--w) * 0.4 + 20", "28.5");
   @include at(small, "4", 9);
   @include at(text, "var(--w) + 26", 50);
   @include at(badge, "var(--w) + 12", 78);
@@ -103,11 +122,11 @@
   @include at(tone, "var(--w) * 0.3", 5);
   .spread_tone { width: calc(var(--u) * 60); height: calc(var(--u) * 40); }
   @include at(frame, "8", 12);
-  @include at(title, "8", "var(--h) + 13");
+  @include at(title, "14", "var(--h) + 12 - var(--type) * 0.98");
   @include at(small, "var(--w) + 2", 13);
-  @include at(text, "9", "var(--h) + 15 + var(--type)");
+  @include at(text, "9", "var(--h) + 20");
   .spread_text { width: calc(var(--u) * 62); }
-  @include at(badge, "var(--w) + 20", 50);
+  @include at(badge, "var(--w) + 17", 74);
 }
 
 .collage_zoom {
@@ -126,16 +145,19 @@
     width: calc(var(--u) * 100);
     height: auto;
     margin: 0 auto 90px;
-    padding-top: calc(var(--u) * (8 + 82 / var(--ratio) + 19));
+    padding-top: calc(var(--u) * (8 + 82 / var(--ratio) + 11));
     .spread_frame { left: calc(var(--u) * 9); top: calc(var(--u) * 8); width: calc(var(--u) * 82); height: calc(var(--u) * 82 / var(--ratio)); }
     .spread_tone { left: 0; top: 0; width: calc(var(--u) * 52); height: calc(var(--u) * 50); }
-    .spread_title { left: calc(var(--u) * 8); top: calc(var(--u) * (8 + 82 / var(--ratio) + 3)); }
-    .spread_small { left: calc(var(--u) * 66); top: calc(var(--u) * (8 + 82 / var(--ratio) + 20)); width: calc(var(--u) * 27); height: calc(var(--u) * 36); }
+    .spread_title { left: calc(var(--u) * 4); top: calc(var(--u) * (8 + 82 / var(--ratio) - 11.5)); }
+    .spread_small { left: calc(var(--u) * 66); top: calc(var(--u) * (8 + 82 / var(--ratio) + 11)); width: calc(var(--u) * 27); height: calc(var(--u) * 36); }
     .spread_text { position: relative; left: calc(var(--u) * 9); top: 0; width: calc(var(--u) * 52); min-width: 0; min-height: calc(var(--u) * 42); }
     .spread_badge { left: calc(var(--u) * 78); top: calc(var(--u) * 1); width: 72px; height: 72px; min-width: 0; min-height: 0; }
   }
   .spread.--b .spread_tone { left: calc(var(--u) * 48); }
-  .spread_title { left: calc(var(--u) * 9); font-size: calc(min(var(--type), 11) * var(--u)); }
+  .spread_title, .spread_ink { font-size: calc(min(var(--type), 11) * var(--u)); }
+}
+@media screen and (max-width: 1024px) {
+  .spread.--b .spread_frame::after { background: linear-gradient(to top, var(--fade) 0, var(--fade) 20%, transparent 46%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .spread_text { transition: none; }

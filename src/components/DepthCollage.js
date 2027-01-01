@@ -2,17 +2,18 @@ import React, { useEffect, useRef } from "react";
 import "../style/collage.scss";
 
 // Per project: the part of the picture to show (left, top, right, bottom, 0 to 1),
-// and the flat colour behind it.
+// and the flat colour behind it. "fade" is the calm colour the picture melts into behind the name
+// (left out when the picture already has an empty edge there), "ink" the letter colour on dark pictures.
 const LOOK = {
-  narasource: { cut: [0.124, 0.243, 0.884, 0.757], tone: "#cfe0fb" },
-  wastecreative: { cut: [0.063, 0.251, 0.936, 0.751], tone: "#c6ecd0" },
-  quizpancasila: { tone: "#f3c9d2" },
-  "story-app": { tone: "#ccd3fa" },
-  "useful-app-review-classification": { cut: [0.03, 0.15, 0.97, 0.81], tone: "#e4e4e2" },
-  "si-akre": { cut: [0.112, 0.246, 0.888, 0.755], tone: "#ead8bd" },
-  "bookshelf-app": { tone: "#9fd6da" },
+  narasource: { cut: [0.124, 0.243, 0.884, 0.757], tone: "#cfe0fb", fade: "#d5e5fd" },
+  wastecreative: { cut: [0.063, 0.251, 0.936, 0.751], tone: "#c6ecd0", fade: "#bdf0cb" },
+  quizpancasila: { tone: "#f3c9d2", fade: "#fbebec" },
+  "story-app": { tone: "#ccd3fa", fade: "#eef1ff" },
+  "useful-app-review-classification": { cut: [0.03, 0.15, 0.97, 0.81], tone: "#e4e4e2", fade: "#ffffff" },
+  "si-akre": { cut: [0.112, 0.246, 0.888, 0.755], tone: "#ead8bd", fade: "#4b4b4b", ink: "#fff" },
+  "bookshelf-app": { tone: "#9fd6da", ink: "#fff" },
   "todo-app": { tone: "#d5cdec" },
-  "osom-game": { tone: "#ecd6ca" },
+  "osom-game": { tone: "#ecd6ca", ink: "#fff" },
 };
 // How far each layer stands in front of (+) or behind (-) the picture. Further apart = more depth.
 const DEPTH = { tone: -0.16, title: 0.07, small: 0.17, badge: 0.27 };
@@ -34,7 +35,7 @@ const DepthCollage = ({ projects }) => {
     const small = window.matchMedia("(max-width: 1024px)");
     const spreads = [...root.querySelectorAll(".spread")].map((el) => {
       const get = (n) => el.querySelector(`.spread_${n}`);
-      return { el, frame: get("frame"), img: get("frame img"),
+      return { el, frame: get("frame"), img: get("frame img"), ink: get("ink"), title: get("title"),
         layers: Object.keys(DEPTH).map((n) => ({ n, el: get(n), d: DEPTH[n] })) };
     });
     const mouse = { x: 0, y: 0 }, eye = { x: 0, y: 0 };
@@ -46,12 +47,14 @@ const DepthCollage = ({ projects }) => {
       spreads.forEach((s) => {
         const b = s.el.getBoundingClientRect();
         s.x = b.left - box.left; s.y = b.top - box.top; s.w = b.width; s.h = b.height;
+        s.inkX = s.title.offsetLeft - s.frame.offsetLeft; s.inkY = s.title.offsetTop - s.frame.offsetTop;
       });
       seen = "";
     };
     const sizes = new ResizeObserver(measure);
     sizes.observe(root);
     measure();
+    document.fonts.ready.then(measure);
 
     const draw = () => {
       frame = requestAnimationFrame(draw);
@@ -74,6 +77,7 @@ const DepthCollage = ({ projects }) => {
         const at = (d) => (up ? [0, off * d] : [off * d - eye.x * d * 190, eye.y * d * -120]);
         s.layers.forEach((l) => {
           const [x, y] = at(up && l.n === "title" ? 0.02 : l.d);
+          if (l.n === "title") s.ink.style.transform = `translate3d(${(s.inkX + x).toFixed(1)}px,${(s.inkY + y).toFixed(1)}px,0)`;
           l.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
         });
         // The picture drifts inside its frame, like looking through a window.
@@ -133,14 +137,14 @@ const DepthCollage = ({ projects }) => {
   return (
     <div className="collage" ref={wall}>
       {projects.map((project, i) => {
-        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone } = LOOK[project.id] || { tone: "#e4e4e2" };
+        const { cut: [l, t, r, b] = [0, 0, 1, 1], tone, fade, ink } = LOOK[project.id] || { tone: "#e4e4e2" };
         const ratio = ((r - l) * 1120) / ((b - t) * 950);
         const url = `/project?id=${project.id}`;
         const name = project.shortName || project.name;
         const h = ratio > 1.4 ? 47 : i % 3 === 2 ? 50 : 54;
         // In the first composition the title must end before the small picture on its right.
-        const type = Math.min(14, 190 / name.length, i % 3 ? 99 : (h * ratio * 1.75) / name.length);
-        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--type": type };
+        const type = Math.min(14, 190 / name.length, i % 3 ? 99 : (h * ratio * 1.5) / name.length);
+        const look = { "--ratio": ratio, "--h": h, "--tone": tone, "--fade": fade || "transparent", "--ink": ink || "#1a1a1a", "--type": type };
         const cut = {
           left: `${(-l / (r - l)) * 100}%`, top: `${(-t / (b - t)) * 100}%`,
           width: `${100 / (r - l)}%`, height: `${100 / (b - t)}%`,
@@ -154,6 +158,8 @@ const DepthCollage = ({ projects }) => {
               <img style={cut} src={project.thumb} srcSet={`${project.thumbSmall} 720w, ${project.thumb} 1200w`}
                 sizes="(max-width: 1024px) 110vw, 90vh" loading={i < 2 ? "eager" : "lazy"}
                 alt={`${project.name}: ${project.alt}`} draggable="false" />
+              {/* Same name, same place, but only visible inside the picture: lets the letters change colour there. */}
+              <span className="spread_ink" aria-hidden="true">{name}</span>
             </a>
             <div className="spread_small">
               <img src={project.img2Small} loading={i < 2 ? "eager" : "lazy"} alt={`${project.name}: ${project.alt2}`} draggable="false" />
