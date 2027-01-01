@@ -14,6 +14,7 @@ const CROP = {
   "si-akre": [0.112, 0.246, 0.888, 0.755],
 };
 const KIND = { internship: "Internship", capstone: "Capstone project", personal: "Personal project", thesis: "Thesis" };
+const DEPTH = 34; // how thick the canvases are; same as $depth in gallery.scss
 const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 
 // The label shows only the first sentence; the project page has the rest.
@@ -34,7 +35,8 @@ const GalleryWall = ({ projects }) => {
     const small = window.matchMedia("(max-width: 1024px)");
     const pieces = [...root.querySelectorAll(".piece")].map((el) => ({
       el, hang: el.querySelector(".piece_hang"), canvas: el.querySelector(".piece_canvas"),
-      shadow: el.querySelector(".piece_shadow"), rx: 0, ry: 0, lift: 0, seen: "", sides: "",
+      shadow: el.querySelector(".piece_shadow"),
+      faces: ["front", "left", "right", "top", "bottom"].map((n) => el.querySelector(n === "front" ? ".piece_front" : `.piece_side.--${n}`)), rx: 0, ry: 0, lift: 0, seen: "", sides: "",
     }));
     const mouse = { x: -9999, y: -9999 };
     let frame, last = null, speed = 0, floorAt = null;
@@ -72,7 +74,7 @@ const GalleryWall = ({ projects }) => {
       }
       pieces.forEach((p, i) => {
         const b = boxes[i];
-        const near = b.right > -420 && b.left < vw + 120 && b.bottom > -420 && b.top < vh + 120;
+        const near = b.right > -vw * 0.4 && b.left < vw * 1.5 && b.bottom > -vh * 0.5 && b.top < vh * 1.5;
         if (near !== p.near) { p.near = near; p.el.classList.toggle("near", near); }
         if (!near) return;
         const cx = b.left + b.width / 2, cy = b.top + b.height / 2;
@@ -94,8 +96,16 @@ const GalleryWall = ({ projects }) => {
         if (now === p.seen) return;
         p.seen = now;
         // One shared viewpoint: every painting is seen from the middle of the screen.
-        p.hang.style.perspectiveOrigin = `${vw / 2 - b.left}px ${vh / 2 - b.top}px`;
-        p.canvas.style.transform = `translateZ(${p.lift.toFixed(2)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg)`;
+        p.canvas.style.perspectiveOrigin = `${vw / 2 - b.left}px ${vh / 2 - b.top}px`;
+        // Each face is placed on its own instead of inside one shared 3D box: browsers can drop
+        // parts of a picture when they have to sort the touching faces of a box.
+        const turn = `translate(${p.w / 2}px,${p.h / 2}px) translateZ(${p.lift.toFixed(2)}px) rotateX(${p.rx.toFixed(2)}deg) rotateY(${p.ry.toFixed(2)}deg) translate(${-p.w / 2}px,${-p.h / 2}px) `;
+        const [front, left, right, top, bottom] = p.faces;
+        front.style.transform = `${turn}translateZ(${DEPTH}px)`;
+        left.style.transform = `${turn}rotateY(-90deg)`;
+        right.style.transform = `${turn}translateX(${p.w}px) rotateY(90deg) translateX(${-DEPTH}px)`;
+        top.style.transform = `${turn}rotateX(90deg)`;
+        bottom.style.transform = `${turn}translateY(${p.h}px) rotateX(-90deg) translateY(${-DEPTH}px)`;
         // Draw only the edges that can be seen from here.
         const sides = `piece_canvas${cx + p.ry * 30 > vw / 2 ? " see-left" : " see-right"}${cy - p.rx * 30 > vh / 2 ? " see-top" : " see-bottom"}`;
         if (sides !== p.sides) { p.sides = sides; p.canvas.className = sides; }
