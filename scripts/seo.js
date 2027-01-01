@@ -125,6 +125,8 @@ fs.writeFileSync(
   swap(template, /<title>[^<]*<\/title>/, `<title>Page not found | ${NAME}</title><meta name="robots" content="noindex">`)
 );
 
+// Google Search Console ownership file: keep it, or the site loses its verified status.
+fs.writeFileSync(path.join(dist, "googlebd80fac580be5f94.html"), "google-site-verification: googlebd80fac580be5f94.html");
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(
   path.join(dist, "sitemap.xml"),
