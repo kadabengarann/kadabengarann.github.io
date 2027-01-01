@@ -14,6 +14,8 @@ window.addEventListener("load", function () {
   loaded();
 })
 let scroll;
+// The gallery wall is longer than the other pages, so one scroll step walks further there.
+const scrollStep = /^\/projects\/?$/.test(window.location.pathname) ? 1.6 : 1;
 // Blog pages use normal up and down scrolling instead of LocomotiveScroll.
 const isReading = /^\/(blog|post|about)\/?$/.test(window.location.pathname);
 if (isReading) document.body.classList.add("reading");
@@ -32,6 +34,7 @@ async function loaded() {
     el: document.querySelector("[data-scroll-container]"),
     smooth: true,
     direction: 'horizontal',
+    multiplier: scrollStep,
     smartphone: {
       direction: 'vertical',
       smooth: false,
@@ -132,6 +135,7 @@ if (width <= 1024) {
   el: document.querySelector("[data-scroll-container]"),
   smooth: true,
   direction: 'horizontal',
+  multiplier: scrollStep,
   smartphone: {
     direction: 'vertical',
     smooth: false,

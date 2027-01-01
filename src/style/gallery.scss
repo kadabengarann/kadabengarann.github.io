@@ -1,0 +1,176 @@
+// The projects page as a gallery wall. Plain browser 3D, no 3D library.
+$floor: 15vh;
+$depth: 34px;
+
+.projects_section.--projects { background: linear-gradient(#fbfbfa, #f1f0ee); }
+
+.gallery {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  padding: 0 9vw 0 5vw;
+  gap: 6vw;
+}
+.gallery_floor {
+  position: absolute;
+  left: -160px;
+  right: -220px;
+  bottom: 0;
+  height: $floor;
+  overflow: hidden;
+  border-top: 5px solid #fff;
+  box-shadow: 0 -1px 0 #d9d7d3;
+  background: #dedbd6;
+}
+.gallery_floor-view {
+  position: absolute;
+  left: 160px;
+  top: 0;
+  width: 100vw;
+  height: 100%;
+  perspective: 1300px;
+  perspective-origin: 50% -35vh;
+  will-change: transform;
+}
+.gallery_floor-plane {
+  position: absolute;
+  left: -50vw;
+  top: 0;
+  width: 200vw;
+  height: 700px;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  will-change: transform;
+  background-color: #e6e3de;
+  background-image: repeating-linear-gradient(90deg, rgba(60, 50, 40, 0.16) 0 2px, transparent 2px 170px);
+}
+.gallery_floor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(70, 60, 50, 0.2), transparent 45%);
+}
+
+.piece {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 44px;
+  flex-shrink: 0;
+  height: calc(var(--h) * 1vh);
+  margin-top: calc(var(--y) * 1vh - #{$floor});
+}
+.piece_lamp {
+  position: absolute;
+  left: calc(var(--h) * -0.3vh);
+  top: -24vh;
+  width: calc(var(--h) * var(--ratio) * 1vh + var(--h) * 0.6vh);
+  height: calc(var(--h) * 1vh + 42vh);
+  background: radial-gradient(ellipse 50% 50% at 50% 42%, #fff 0, rgba(255, 255, 255, 0.75) 40%, transparent 100%);
+  opacity: 0;
+  transition: opacity 1.1s ease 0.15s;
+  pointer-events: none;
+}
+.piece_hang {
+  position: relative;
+  height: 100%;
+  aspect-ratio: var(--ratio);
+  container-type: size;
+  perspective: 1300px;
+}
+.piece_shadow {
+  position: absolute;
+  inset: 3% 2% -1%;
+  filter: blur(20px);
+  background: rgba(40, 34, 28, 0.42);
+  will-change: transform;
+}
+.piece_canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+  filter: none;
+  will-change: transform;
+}
+.piece_front,
+.piece_side { position: absolute; display: block; backface-visibility: hidden; }
+.piece_front {
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+  transform: translateZ($depth);
+  img { position: absolute; max-width: none; object-fit: cover; }
+}
+// Light sliding over the surface as the painting turns.
+.piece_shine {
+  position: absolute;
+  inset: 0 -100%;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, 0.28) 50%, transparent 58%);
+  will-change: transform;
+}
+// The picture wraps around the edges, like a stretched canvas.
+.piece_side {
+  --bw: calc(100cqw / (var(--cr) - var(--cl)));
+  --bh: calc(100cqh / (var(--cb) - var(--ct)));
+  background-size: var(--bw) var(--bh);
+  &::after { content: ""; position: absolute; inset: 0; background: rgba(30, 26, 22, 0.3); }
+  &.--left, &.--right { top: 0; width: $depth; height: 100%; }
+  &.--top, &.--bottom { left: 0; width: 100%; height: $depth; }
+  &.--left { left: 0; transform-origin: 0 50%; transform: rotateY(-90deg) translateX(0); background-position: calc(var(--cl) * var(--bw) * -1) calc(var(--ct) * var(--bh) * -1); }
+  &.--right { right: 0; transform-origin: 100% 50%; transform: rotateY(90deg); background-position: calc(#{$depth} - var(--cr) * var(--bw)) calc(var(--ct) * var(--bh) * -1); }
+  &.--top { top: 0; transform-origin: 50% 0; transform: rotateX(90deg); background-position: calc(var(--cl) * var(--bw) * -1) calc(var(--ct) * var(--bh) * -1); }
+  &.--bottom { bottom: 0; transform-origin: 50% 100%; transform: rotateX(-90deg); background-position: calc(var(--cl) * var(--bw) * -1) calc(#{$depth} - var(--cb) * var(--bh)); }
+  &.--top::after { background: rgba(255, 255, 255, 0.25); }
+  &.--bottom::after { background: rgba(30, 26, 22, 0.5); }
+}
+
+.piece_label {
+  position: relative;
+  width: 232px;
+  padding: 18px 18px 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(40, 34, 28, 0.18), 0 8px 18px rgba(40, 34, 28, 0.1);
+  white-space: normal;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease 0.45s, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.45s;
+  .o-link { display: inline-block; font-size: 0.875rem; }
+}
+.piece_name { font-size: 1.3rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.piece_kind { margin-top: 4px; font-size: 0.8rem; color: #666; }
+.piece_line { margin: 12px 0 14px; font-size: 0.875rem; font-weight: 300; line-height: 1.45; }
+.piece_canvas { opacity: 0; transition: opacity 0.9s ease; }
+.piece_shadow { opacity: 0; transition: opacity 0.9s ease; }
+.piece.lit {
+  .piece_lamp, .piece_canvas, .piece_shadow { opacity: 1; }
+  .piece_label { opacity: 1; transform: none; }
+}
+
+.gallery_zoom {
+  position: fixed;
+  z-index: 998;
+  overflow: hidden;
+  pointer-events: none;
+  img { position: absolute; max-width: none; object-fit: cover; }
+  transition: transform 0.85s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+@media screen and (max-width: 1024px) {
+  .gallery { display: block; height: auto; padding: 0 24px 90px; }
+  .gallery_floor { display: none; }
+  .piece {
+    display: block;
+    height: auto;
+    max-width: 560px;
+    margin: 0 auto 84px;
+  }
+  .piece_lamp { left: -24px; right: -24px; top: -50px; width: auto; height: 130%; }
+  .piece_hang { height: auto; width: 100%; }
+  .piece_label { width: auto; max-width: 340px; margin-top: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .piece_lamp, .piece_canvas, .piece_shadow, .piece_label { transition: none; }
+}
