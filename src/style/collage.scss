@@ -1,5 +1,17 @@
 // Projects as flat collages with depth: layers slide at different speeds on the sideways scroll.
 // Everything is measured in --u (1% of the screen height; on phones about 1% of the width).
+// The sliding "Projects" title. It drifts with the scroll in proportion to its target's length, so the
+// target keeps the length of the original page instead of this longer one.
+.title_range { display: none; }
+@media screen and (min-width: 1025px) {
+  .title_range { display: block; position: absolute; top: 0; left: 0; width: 4700px; height: 1px; pointer-events: none; }
+}
+// Same pace as before. It moves by exactly one of its six words with a spare one on each side, so the loop never shows a gap.
+.section-title-marquee.--loop { animation: titleLoop 10.5s linear infinite; }
+@keyframes titleLoop {
+  from { transform: translateX(-16.6667%); }
+  to { transform: translateX(-33.3333%); }
+}
 .collage {
   --u: 1vh;
   display: flex;
