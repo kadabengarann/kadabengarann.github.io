@@ -37,6 +37,10 @@
     {
       "source": "/about",
       "destination": "/about.html"
+    },
+    {
+      "source": "/Resume-Ardhy-Satrio.:code([0-9a-f]{8}).pdf",
+      "destination": "/resume.pdf"
     }
   ],
   "redirects": [
@@ -59,6 +63,26 @@
       "source": "/about.html",
       "destination": "/about",
       "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": false
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/cv",
+      "destination": "/resume.pdf",
+      "permanent": false
+    },
+    {
+      "source": "/Resume-Ardhy-Satrio.pdf",
+      "destination": "/resume.pdf",
+      "permanent": false
     }
   ],
   "headers": [

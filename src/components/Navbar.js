@@ -23,6 +23,14 @@ const Navbar = () => {
                             data-v-1082d173="">Linkedin</a>
                     </div>
                 </li>
+                <li>
+                    <div className="navbar_link_heading">
+                        Email
+                    </div>
+                    <div className="navbar_link_body">
+                        <a href="mailto:hey@ardhysatrio.com">hey@ardhysatrio.com</a>
+                    </div>
+                </li>
             </ul>
             <div className="navBtn">
                 <div className="navBtn_inner">

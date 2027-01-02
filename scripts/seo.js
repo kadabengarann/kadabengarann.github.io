@@ -26,7 +26,7 @@ const short = (s, n = 155) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s
 const link = (href, text) => `<a href="${href}">${esc(text)}</a>`;
 
 // When the content of the pages last really changed, for sitemap.xml. Raise it by hand with the content; not on every build.
-const UPDATED = "2027-01-01";
+const UPDATED = "2027-01-02";
 
 // The published address of a file from src: the build adds a code to its name, so look it up by content.
 const sum = (file) => crypto.createHash("md5").update(fs.readFileSync(file)).digest("hex");
@@ -49,7 +49,8 @@ const person = {
   description: "Web and mobile developer from South Kalimantan, Indonesia. Builds Android apps, web apps and machine learning projects.",
   knowsAbout: ["Android development", "Kotlin", "Web development", "JavaScript", "React", "Laravel", "Machine learning"],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Universitas Lambung Mangkurat", alternateName: ["Lambung Mangkurat University", "ULM"] },
-  jobTitle: "Web and Mobile Developer",
+  jobTitle: "Software Developer",
+  worksFor: { "@type": "Organization", name: "WerkDone" },
   email: "mailto:hey@ardhysatrio.com",
   address: { "@type": "PostalAddress", addressRegion: "South Kalimantan", addressCountry: "ID" },
   sameAs: [
@@ -68,6 +69,8 @@ const trail = (...steps) => ({
   itemListElement: [["Home", "/"], ...steps].map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + url })),
 });
 const menu = `<p>${link("/", "Home")} ${link("/projects", "Projects")} ${link("/blog", "Blog")} ${link("/about", "Info")}</p>`;
+// Home has its own contact line; every other page gets this one.
+const contact = `<p>${NAME}, web and mobile developer in Indonesia. Contact: ${link("mailto:hey@ardhysatrio.com", "hey@ardhysatrio.com")} ${link("https://www.linkedin.com/in/ardhysatrio/", "LinkedIn")} ${link("https://github.com/kadabengarann", "GitHub")}</p>`;
 const projectList = projects.map((p) => `<li>${link("/project?id=" + p.id, p.name)}: ${esc(p.searchDesc || short(plain(p.desc)))}</li>`).join("");
 
 const pages = [
@@ -87,7 +90,7 @@ const pages = [
     file: "about.html",
     url: "/about",
     title: `Hi, I'm Ardi | ${NAME}, Android and Web Developer`,
-    description: `${NAME} (Muhammad Ardhy Satrio Jati, kadabengaran) is an Android and web developer from South Kalimantan, Indonesia. ULM graduate and Bangkit mentor.`,
+    description: `${NAME} (Muhammad Ardhy Satrio Jati, kadabengaran) is a software developer at WerkDone from South Kalimantan, Indonesia. ULM graduate and Bangkit mentor.`,
     data: [{ "@type": "AboutPage", url: SITE + "/about", mainEntity: { "@id": person["@id"] } }, person, trail(["Info", "/about"])],
     text: `<h1>Hi, I'm Ardi.</h1>${about}`,
   },
@@ -193,15 +196,22 @@ pages.forEach((page) => {
   // Search engines and AI assistants read this text without running JavaScript. React replaces it on load;
   // until then the dark loading screen covers it, as it covers the page itself.
   html = swap(html, /<noscript>[\s\S]*?<\/noscript>/, "<noscript><style>.loader{display:none}body{overflow:auto!important;width:auto!important}</style></noscript>");
-  html = swap(html, /<div id="root">\s*<\/div>/, `<div id="root"><div class="loader"></div>${page.text}${menu}</div>`);
+  html = swap(html, /<div id="root">\s*<\/div>/, `<div id="root"><div class="loader"></div>${page.text}${page.url === "/" ? "" : contact}${menu}</div>`);
   fs.writeFileSync(path.join(dist, page.file), html);
 });
 
 // Any other address: Vercel serves 404.html with status 404.
 fs.writeFileSync(
   path.join(dist, "404.html"),
-  swap(template, /<title>[^<]*<\/title>/, `<title>Page not found | ${NAME}</title><meta name="robots" content="noindex">`)
+  swap(
+    swap(template, /<title>[^<]*<\/title>/, `<title>Page not found | ${NAME}</title><meta name="robots" content="noindex">`),
+    /<div id="root">\s*<\/div>/,
+    `<div id="root"><div class="loader"></div><h1>Page not found</h1>${contact}${menu}</div>`
+  )
 );
+
+// The resume at an address that never changes. vercel.json sends /resume, /cv and older resume addresses here.
+fs.copyFileSync(path.join(root, "src/pdf/Resume-Ardhy-Satrio.pdf"), path.join(dist, "resume.pdf"));
 
 // Google Search Console ownership file: keep it, or the site loses its verified status.
 fs.writeFileSync(path.join(dist, "googlebd80fac580be5f94.html"), "google-site-verification: googlebd80fac580be5f94.html");

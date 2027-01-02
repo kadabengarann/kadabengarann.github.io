@@ -181,7 +181,7 @@ const allProjects = [
     imgSmall: require("./img/small/todo1.webp"),
     img2: require("./img/todo2.webp"),
     img2Small: require("./img/small/todo2.webp"),
-    demo: "https://simple-todo-web.vercel.app",
+    demo: "https://kadabengarann.github.io/todo-app/",
     tech: ["html","css","javascript","vercel"],
   },
   {

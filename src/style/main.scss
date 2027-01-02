@@ -50,6 +50,9 @@ header {
 
 .err {
   display: flex;
+  flex-direction: column;
+  gap: 0.6em;
+  min-height: 100vh;
   align-items: center;
   justify-content: center;
   color: #1e1e1e;
@@ -165,6 +168,10 @@ nav {
 
 .siteNavi_link+.siteNavi_link[data-v-1082d173] {
   margin-top: 4vh;
+}
+
+.navbar_links li + li {
+  margin-top: 1.5em;
 }
 
 .navbar_link_heading {
@@ -1622,6 +1629,24 @@ button:hover {
   .hero--headline span.underline:after {
     border-width: 0 0 1.25px !important;
   }
+}
+
+// On small screens the footer is fixed behind the page (z-index -1), so the see-through section lay on top of its
+// links and took the taps. Let taps pass through the section, but not through its content.
+.small main {
+  isolation: isolate;
+}
+
+.small .section2 {
+  pointer-events: none;
+}
+
+.small .section2 a,
+.small .section2 button,
+.small .about_section,
+.small .projects_section,
+.small .footer {
+  pointer-events: auto;
 }
 
 @media screen and (max-width: 890px) {
