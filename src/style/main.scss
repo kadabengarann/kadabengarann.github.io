@@ -1649,6 +1649,13 @@ button:hover {
   pointer-events: auto;
 }
 
+// A larger, invisible area to tap around the small footer links.
+.small .footer a.footer__social-link::before {
+  content: "";
+  position: absolute;
+  inset: -12px -6px;
+}
+
 @media screen and (max-width: 890px) {
   ._w-title {
     line-height: 1;
